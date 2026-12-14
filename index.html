@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logozee | Custom Logo Coffee Tumblers for Gifts, Cafés & Events</title>
+<meta name="description" content="Custom-branded stainless steel coffee tumblers from 100 pcs. Laser engraving, screen print or full-colour print. Free digital mockup within 24 hours.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<style>
+  :root{
+    --bg:#f6f3ee; --paper:#ffffff; --ink:#1d1d1b; --muted:#5f5d58; --line:#e4dfd6;
+    --accent:#4f5d34; --accent-ink:#ffffff; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;font-size:17px}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;background:rgba(246,243,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand img{width:33px;height:32px}
+  .brand .wm span{color:var(--accent)}
+  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+  .nav ul a{text-decoration:none;color:var(--muted)}
+  .nav ul a:hover{color:var(--ink)}
+  .btn{display:inline-block;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;border:1.5px solid var(--ink);transition:.15s}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .btn.small{padding:8px 16px;font-size:14px}
+  .hero{padding:72px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+  h1{font-size:clamp(38px,5.4vw,62px);line-height:1.04;letter-spacing:-.03em;margin:0 0 20px}
+  .lead{font-size:19px;color:var(--muted);margin:0 0 30px;max-width:520px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero img{border-radius:var(--radius);background:#fff}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:48px 0 0}
+  .fact{background:var(--paper);padding:22px 20px}
+  .fact b{display:block;font-size:24px;letter-spacing:-.02em}
+  .fact span{color:var(--muted);font-size:14px}
+  section{padding:80px 0}
+  h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.025em;line-height:1.12;margin:0 0 14px}
+  .sub{color:var(--muted);max-width:640px;margin:0 0 40px}
+  .colors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .color{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .color p{margin:0;padding:12px 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+  .spec{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .spec div{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .spec small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+  .alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .methods{display:grid;gap:14px}
+  .method{display:flex;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+  .method .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+  .method h3{margin:0 0 2px;font-size:17px}
+  .method p{margin:0;color:var(--muted);font-size:15px}
+  .mock{position:relative}
+  .mock img{border-radius:var(--radius);border:1px solid var(--line)}
+  .mock figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px}
+  .step::before{counter-increment:s;content:"0" counter(s);display:block;font-weight:800;color:var(--accent);font-size:14px;margin-bottom:10px}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .who div{padding:26px 22px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line)}
+  .who h3{margin:0 0 6px;font-size:18px}
+  .who p{margin:0;color:var(--muted);font-size:15px}
+  .contact{background:var(--ink);color:#fff;border-radius:22px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .contact h2{color:#fff}
+  .contact .sub{color:#c9c5bd;margin-bottom:0}
+  .contact .btn{border-color:#fff}
+  .contact .btn.primary{background:#fff;color:var(--ink)}
+  .contact .btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .contact .btn.ghost{color:#fff}
+  .contact .btn.ghost:hover{background:#fff;color:var(--ink)}
+  .clist{display:grid;gap:12px}
+  .clist a{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border:1px solid rgba(255,255,255,.2);border-radius:12px;text-decoration:none}
+  .clist a:hover{border-color:#fff}
+  .clist small{color:#a9a59d;display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  /* studio */
+  .studio{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start}
+  .stage{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:10px}
+  .stage canvas{width:100%;height:auto;display:block;border-radius:10px}
+  .stage .note{font-size:12.5px;color:var(--muted);margin:8px 6px 2px}
+  .ctrl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px}
+  .ctrl h3{margin:0 0 12px;font-size:15px;display:flex;gap:10px;align-items:center}
+  .ctrl h3 i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px}
+  .drop{display:block;border:1.5px dashed #c9c3b8;border-radius:12px;padding:18px;text-align:center;cursor:pointer;color:var(--muted);font-size:15px}
+  .drop:hover,.drop.over{border-color:var(--accent);color:var(--ink)}
+  .drop b{color:var(--ink)}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink)}
+  .seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+  .sw{display:flex;gap:10px;flex-wrap:wrap}
+  .sw button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;outline:1.5px solid var(--line);cursor:pointer}
+  .sw button.on{outline:2.5px solid var(--ink)}
+  .row2{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;font-size:14px;color:var(--muted)}
+  .row2 input[type=range]{width:100%;accent-color:var(--accent)}
+  label.chk{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;margin-top:10px}
+  .qty{display:flex;gap:10px;align-items:center}
+  .qty input{font:inherit;width:120px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px}
+  .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+  .thumbs figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+  .thumbs canvas{width:100%;height:auto;display:block}
+  .thumbs p{margin:0;padding:6px 10px;font-size:13px;font-weight:600}
+  .price{background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px}
+  .price .big{font-size:34px;font-weight:800;letter-spacing:-.02em}
+  .price table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+  .price td,.price th{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left}
+  .price th{color:#a9a59d;font-weight:500}
+  .price tr.on td{color:#cfe09a;font-weight:700}
+  .price .fine{font-size:12.5px;color:#a9a59d;margin:6px 0 0}
+  .price .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .price .btn{border-color:#fff;color:#fff;padding:10px 16px;font-size:14px}
+  .price .btn.primary{background:#fff;color:var(--ink)}
+  .draft{background:#f3d36b;color:#1d1d1b;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;margin-bottom:10px;display:none}
+  .occ{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .occ div{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .occ small{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .occ h3{margin:6px 0 6px;font-size:18px}
+  .occ p{margin:0;color:var(--muted);font-size:15px}
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .why div{padding:22px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line)}
+  .why b{display:block;font-size:18px;margin-bottom:6px}
+  .why p{margin:0;color:var(--muted);font-size:15px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin:10px 0 0}
+  .wa{position:fixed;right:20px;bottom:20px;z-index:20;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .wa svg{width:30px;height:30px}
+  @media (max-width:900px){
+    .studio{grid-template-columns:1fr}
+    .stage{position:static}
+    .thumbs{grid-template-columns:repeat(3,1fr)}
+    .occ,.why{grid-template-columns:1fr 1fr}
+    .hero-grid,.custom-grid,.contact{grid-template-columns:1fr}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .colors{grid-template-columns:repeat(3,1fr)}
+    .spec,.who{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .nav ul{display:none}
+    .contact{padding:36px 24px}
+    section{padding:60px 0}
+    .hero{padding:40px 0 20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="img/mark.svg" alt="" width="33" height="32"><span class="wm">Logo<span>zee</span></span></a>
+    <ul>
+      <li><a href="#studio">Design &amp; quote</a></li>
+      <li><a href="#product">Product</a></li>
+      <li><a href="#occasions">Occasions</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn primary small" href="#studio">Try your logo</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Custom logo drinkware</p>
+        <h1>Your logo on a cup people keep.</h1>
+        <p class="lead">Branded stainless steel coffee tumblers for gift companies, cafés and corporate events. Upload your logo, see it on every colour and request a quote, or send it to us for a free mockup within 24 hours.</p>
+        <div class="cta">
+          <a class="btn primary" href="#studio">Try your logo now</a>
+          <a class="btn ghost" href="https://wa.me/8618820182440?text=Hi%20Logozee%2C%20I%27d%20like%20a%20free%20mockup." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <img src="img/group.webp" width="1152" height="864" alt="Coffee tumblers in pink, slate grey, green, black and white">
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>100 pcs</b><span>Minimum order per design</span></div>
+      <div class="fact"><b>~7 days</b><span>Production after artwork approval</span></div>
+      <div class="fact"><b>24 hours</b><span>Free digital mockup</span></div>
+      <div class="fact"><b>6 colours</b><span>Stock colours, confirmed per order</span></div>
+    </div>
+  </div>
+
+  <section id="studio" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Design &amp; quote</p>
+      <h2>See your logo on it. Get a quote within 24 hours.</h2>
+      <p class="sub">Upload your logo, pick a print method and colour, and enter a quantity. Your file stays in your browser: nothing is uploaded until you choose to send it to us.</p>
+      <div class="studio">
+        <div class="stage">
+          <canvas id="main" width="700" height="933" aria-label="Mockup preview"></canvas>
+          <p class="note">Digital preview for reference only. Final position, size and colour are confirmed in your free mockup before production.</p>
+        </div>
+        <div>
+          <div class="ctrl">
+            <h3><i>1</i>Your logo</h3>
+            <label class="drop" id="drop"><input id="file" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden><b>Upload logo</b> or drop it here<br><small>PNG with transparent background works best. JPG and SVG are fine.</small></label>
+            <label class="chk"><input type="checkbox" id="rmwhite" checked> Remove white background</label>
+          </div>
+          <div class="ctrl">
+            <h3><i>2</i>Print method</h3>
+            <div class="seg" id="method">
+              <button data-v="laser" class="on">Laser engraving</button>
+              <button data-v="screen">Screen print (1 colour)</button>
+              <button data-v="full">Full-colour print</button>
+            </div>
+            <div id="inkwrap" style="display:none;margin-top:12px" class="row2"><span>Ink colour</span><input type="color" id="ink" value="#ffffff"></div>
+          </div>
+          <div class="ctrl">
+            <h3><i>3</i>Size &amp; placement</h3>
+            <div class="row2">
+              <span>Size</span><input type="range" id="size" min="25" max="100" value="70">
+              <span>Height</span><input type="range" id="pos" min="-100" max="100" value="0">
+            </div>
+            <div class="seg" id="rot" style="margin-top:12px"><button data-v="0" class="on">Upright</button><button data-v="90">Rotated (runs along the cup)</button></div>
+          </div>
+          <div class="ctrl">
+            <h3><i>4</i>Cup colour &amp; size</h3>
+            <div class="sw" id="colors"></div>
+            <div class="seg" id="cap" style="margin-top:14px"><button data-v="510" class="on">510 ml</button><button data-v="380">380 ml</button></div>
+          </div>
+          <div class="ctrl">
+            <h3><i>5</i>Quantity</h3>
+            <div class="qty"><input type="number" id="qty" min="100" step="50" value="300"><span style="font-size:14px;color:var(--muted)">pcs (minimum 100)</span></div>
+          </div>
+          <div class="price" id="price">
+            <div id="pricebody"></div>
+            <div class="acts">
+              <a class="btn primary" id="sendwa" target="_blank" rel="noopener">Send this request on WhatsApp</a>
+              <a class="btn" id="sendmail">Email it</a>
+              <a class="btn" id="dl" href="#">Download mockup</a>
+            </div>
+            <p class="fine">Tip: download the mockup and attach it to your message. We reply with a written quote and a free mockup within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="sub" style="margin:12px 0 0;font-size:14px">Tap a colour to preview it large. Also available in blue (photo coming soon).</p>
+    </div>
+  </section>
+
+  <section id="product">
+    <div class="wrap">
+      <p class="eyebrow">The product</p>
+      <h2>Double-wall coffee tumbler</h2>
+      <p class="sub">A clean, modern shape with a flip lid. The flat front panel is made for a logo.</p>
+      <div class="colors">
+        <figure class="color" style="margin:0"><img src="img/black.webp" width="700" height="933" alt="Black tumbler" loading="lazy"><p><i class="dot" style="background:#1b1b1b"></i>Black</p></figure>
+        <figure class="color" style="margin:0"><img src="img/white.webp" width="700" height="933" alt="White tumbler" loading="lazy"><p><i class="dot" style="background:#ece8de"></i>White</p></figure>
+        <figure class="color" style="margin:0"><img src="img/green.webp" width="700" height="933" alt="Green tumbler" loading="lazy"><p><i class="dot" style="background:#5a6b34"></i>Green</p></figure>
+        <figure class="color" style="margin:0"><img src="img/pink.webp" width="700" height="933" alt="Pink tumbler" loading="lazy"><p><i class="dot" style="background:#eab8be"></i>Pink</p></figure>
+        <figure class="color" style="margin:0"><img src="img/grey.webp" width="700" height="933" alt="Slate grey tumbler" loading="lazy"><p><i class="dot" style="background:#3d4249"></i>Slate grey</p></figure>
+      </div>
+      <p class="sub" style="margin:14px 0 0;font-size:14px">Also available in blue. Gradient finishes on request.</p>
+      <div class="spec">
+        <div><small>Capacity</small>510 ml / 380 ml</div>
+        <div><small>Body</small>304 stainless steel inner / 201 stainless steel outer</div>
+        <div><small>Construction</small>Double-wall vacuum insulated</div>
+        <div><small>Lid &amp; seal</small>PP lid, silicone seal</div>
+        <div><small>Options</small>Gradient colour, carry strap, custom gift box</div>
+        <div><small>Samples</small>Available. Sample and courier paid by buyer, deductible from your bulk order</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="customize" class="alt">
+    <div class="wrap custom-grid">
+      <div>
+        <p class="eyebrow">Customization</p>
+        <h2>Three ways to put your brand on it</h2>
+        <p class="sub">Not sure which suits your logo? Send it over and we'll recommend one in your mockup.</p>
+        <div class="methods">
+          <div class="method"><span class="n">1</span><div><h3>Laser engraving</h3><p>Permanent metallic finish. Best for single-colour logos and a premium look.</p></div></div>
+          <div class="method"><span class="n">2</span><div><h3>Screen print</h3><p>One solid colour, matched to your brand colour.</p></div></div>
+          <div class="method"><span class="n">3</span><div><h3>Full-colour print</h3><p>For multi-colour logos, gradients and artwork.</p></div></div>
+          <div class="method"><span class="n">+</span><div><h3>Custom gift box</h3><p>A printed box with your design for a complete gift (set-up fee applies).</p></div></div>
+        </div>
+      </div>
+      <figure class="mock" style="margin:0">
+        <img src="img/mock_black.webp" width="700" height="933" alt="Example mockup: logo engraved on a black tumbler" loading="lazy">
+        <figcaption>Example mockup. Yours will show your own logo, colour and placement.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>From logo to delivery</h2>
+      <p class="sub">Simple, with no commitment until you approve the design and quotation.</p>
+      <div class="steps">
+        <div class="step"><h3>Send your logo</h3><p>Plus rough quantity and colour.</p></div>
+        <div class="step"><h3>Free mockup</h3><p>Within 24 hours, by email or WhatsApp.</p></div>
+        <div class="step"><h3>Quotation</h3><p>Based on quantity, print method and packaging.</p></div>
+        <div class="step"><h3>Optional sample</h3><p>Check quality before the bulk order.</p></div>
+        <div class="step"><h3>Production &amp; shipping</h3><p>About 7 days to produce after artwork approval, then shipped to you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Who we work with</p>
+      <h2>Made for brands that give things away</h2>
+      <p class="sub">Small runs, many colours, quick turnaround.</p>
+      <div class="who">
+        <div><h3>Gift &amp; promo companies</h3><p>Add a reliable drinkware line for your corporate clients, with mockups you can forward straight to them.</p></div>
+        <div><h3>Cafés &amp; coffee brands</h3><p>Branded tumblers to sell at the counter, bundle with drinks or give to loyal customers.</p></div>
+        <div><h3>Companies &amp; events</h3><p>Staff gifts, festive hampers, conferences and launches, from 100 pcs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <p class="eyebrow">Why Logozee</p>
+      <h2>Small runs, done properly</h2>
+      <div class="why">
+        <div><b>Free mockup in 24 hours</b><p>See your logo on the real product before you commit to anything.</p></div>
+        <div><b>From 100 pcs</b><p>Start small for a café, a team or a single event, then reorder.</p></div>
+        <div><b>Cup, print and box in one place</b><p>One supplier for the tumbler, the logo and the gift packaging.</p></div>
+        <div><b>One person to talk to</b><p>The same contact from first message to delivery, in English or Chinese.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="occasions" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Gift ideas by occasion</p>
+      <h2>What are you giving it for?</h2>
+      <p class="sub">We recommend starting 4 to 6 weeks before your date, to leave time for the mockup, an optional sample and shipping.</p>
+      <div class="occ">
+        <div><small>Feb 2027</small><h3>Lunar New Year</h3><p>Client and staff gifts in red or festive gift boxes, with your logo and a seasonal message.</p></div>
+        <div><small>Feb to Mar 2027</small><h3>Ramadan &amp; Hari Raya</h3><p>Corporate hampers and open-house gifts. Pair the tumbler with a custom box.</p></div>
+        <div><small>Apr 2027</small><h3>Songkran</h3><p>Bright colours for summer campaigns, events and customer giveaways.</p></div>
+        <div><small>All year</small><h3>Staff &amp; onboarding</h3><p>Welcome kits, work anniversaries and team events.</p></div>
+        <div><small>All year</small><h3>Events &amp; conferences</h3><p>Speaker gifts, booth giveaways and launch kits.</p></div>
+        <div><small>All year</small><h3>Café merchandise</h3><p>Branded tumblers to sell at the counter or reward loyal customers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+      <details><summary>What is the minimum order?</summary><p>100 pcs per design. Ask us if you want to split an order across colours.</p></details>
+      <details><summary>How long does production take?</summary><p>About 7 days after you approve the artwork. Shipping time depends on your destination and whether you choose sea or air freight.</p></details>
+      <details><summary>How do I get a price?</summary><p>Send us your logo, quantity, colour and destination by WhatsApp or email. We reply within 24 hours with a written quote and a free mockup. Prices depend on quantity, print method and shipping.</p></details>
+      <details><summary>Can I get a sample first?</summary><p>Yes, samples are available. Ask us and we will confirm the sample cost and courier options for your country.</p></details>
+      <details><summary>What logo file do you need?</summary><p>A vector file (AI, PDF or SVG) is best for production. A clear PNG or JPG is enough for the mockup, and we will tell you if we need a better file.</p></details>
+      <details><summary>What is the tumbler made of?</summary><p>304 stainless steel inner and 201 stainless steel outer, double-wall vacuum insulated, with a PP lid and silicone seal.</p></details>
+      <details><summary>Do you ship to my country?</summary><p>We arrange sea or air freight and quote shipping together with your order. Tell us your city when you ask for a quote.</p></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Get your free mockup</h2>
+          <p class="sub">Send your logo (PNG, PDF or AI), the quantity and colour you have in mind. We'll reply within 24 hours.</p>
+        </div>
+        <div class="clist">
+          <a href="mailto:bao@logozee.com?subject=Free%20mockup%20request&amp;body=Hi%20Logozee%2C%0A%0ACompany%3A%0AQuantity%3A%0AColour%3A%0A%0A(Please%20attach%20your%20logo)"><span><small>Email</small>bao@logozee.com</span><span>→</span></a>
+          <a href="https://wa.me/8618820182440?text=Hi%20Logozee%2C%20I%27d%20like%20a%20free%20mockup." target="_blank" rel="noopener"><span><small>WhatsApp</small>+86 188 2018 2440</span><span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Logozee</b> is the brand of Yongkang Xinxi Industry &amp; Trade Co., Ltd.<br>A trading and sourcing team in Yongkang, Zhejiang, China, working with partner factories.</div>
+    <div>© 2026 Logozee</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/8618820182440?text=Hi%20Logozee%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<script>
+const PRINT = { laser: 'Laser engraving', screen: 'Screen print (1 colour)', full: 'Full-colour print' };
+const COLORS = [
+  { k: 'black', n: 'Black',      hex: '#1b1b1b' },
+  { k: 'white', n: 'White',      hex: '#ece8de' },
+  { k: 'green', n: 'Green',      hex: '#5a6b34' },
+  { k: 'pink',  n: 'Pink',       hex: '#eab8be' },
+  { k: 'grey',  n: 'Slate grey', hex: '#3d4249' }
+];
+// logo area on the 700x933 product photos (flat front panel)
+const AREA = { cx: 350, cy: 548, w: 180, h: 250 };
+
+const st = { method: 'laser', ink: '#ffffff', size: 70, pos: 0, rot: 0, color: 'black', cap: 510, qty: 300, logo: null };
+const imgs = {};
+const $ = id => document.getElementById(id);
+
+function trim(c) {
+  const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data;
+  let a = c.width, b = c.height, r = -1, t = -1;
+  for (let y = 0; y < c.height; y++) for (let i = 0; i < c.width; i++) {
+    if (d[(y * c.width + i) * 4 + 3] > 12) { if (i < a) a = i; if (i > r) r = i; if (y < b) b = y; if (y > t) t = y; }
+  }
+  if (r < 0) return c;
+  const o = document.createElement('canvas'); o.width = r - a + 1; o.height = t - b + 1;
+  o.getContext('2d').drawImage(c, a, b, o.width, o.height, 0, 0, o.width, o.height);
+  return o;
+}
+function sampleLogo() {
+  const c = document.createElement('canvas'); c.width = 900; c.height = 220;
+  const x = c.getContext('2d'); x.fillStyle = '#000'; x.font = '800 150px Inter, Arial, sans-serif';
+  x.textBaseline = 'middle'; x.fillText('YOUR LOGO', 10, 115);
+  return trim(c);
+}
+let rawImg = null;
+function processLogo() {
+  if (!rawImg) { st.logo = sampleLogo(); return; }
+  const m = 900, s = Math.min(1, m / Math.max(rawImg.width, rawImg.height));
+  const c = document.createElement('canvas'); c.width = Math.round(rawImg.width * s) || 600; c.height = Math.round(rawImg.height * s) || 600;
+  const x = c.getContext('2d'); x.drawImage(rawImg, 0, 0, c.width, c.height);
+  if ($('rmwhite').checked) {
+    const id = x.getImageData(0, 0, c.width, c.height), d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const mn = Math.min(d[i], d[i + 1], d[i + 2]);
+      if (mn > 238) d[i + 3] = 0; else if (mn > 215) d[i + 3] = Math.min(d[i + 3], Math.round((238 - mn) / 23 * 255));
+    }
+    x.putImageData(id, 0, 0);
+  }
+  st.logo = trim(c);
+}
+function tinted() {
+  const L = st.logo, c = document.createElement('canvas'); c.width = L.width; c.height = L.height;
+  const x = c.getContext('2d'); x.drawImage(L, 0, 0);
+  if (st.method === 'full') return c;
+  x.globalCompositeOperation = 'source-in';
+  if (st.method === 'laser') {
+    const g = x.createLinearGradient(0, 0, c.width, c.height);
+    g.addColorStop(0, '#e2e2de'); g.addColorStop(.5, '#b4b4b0'); g.addColorStop(1, '#d4d4d0');
+    x.fillStyle = g;
+  } else x.fillStyle = st.ink;
+  x.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+function draw(ctx, k, T) {
+  ctx.clearRect(0, 0, 700, 933);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 700, 933);
+  if (imgs[k] && imgs[k].complete) ctx.drawImage(imgs[k], 0, 0, 700, 933);
+  const L = T, rot = st.rot === 90;
+  const sc = Math.min(rot ? AREA.h / L.width : AREA.w / L.width, rot ? AREA.w / L.height : AREA.h / L.height) * st.size / 100;
+  const w = L.width * sc, h = L.height * sc;
+  ctx.save(); ctx.globalAlpha = .96; ctx.translate(AREA.cx, AREA.cy + st.pos * 0.6);
+  if (rot) ctx.rotate(-Math.PI / 2);
+  ctx.drawImage(L, -w / 2, -h / 2, w, h); ctx.restore();
+}
+function render() {
+  const T = tinted();
+  draw($('main').getContext('2d'), st.color, T);
+  COLORS.forEach(c => {
+    const cv = $('t_' + c.k), x = cv.getContext('2d');
+    x.setTransform(.5, 0, 0, .5, 0, 0); draw(x, c.k, T); x.setTransform(1, 0, 0, 1, 0, 0);
+  });
+  document.querySelectorAll('#colors button').forEach(b => b.classList.toggle('on', b.dataset.v === st.color));
+  price();
+}
+function price() {
+  const q = Math.max(100, parseInt($('qty').value) || 100); st.qty = q;
+  const name = PRINT[st.method];
+  $('pricebody').innerHTML = '<div style="font-size:14px;color:#a9a59d">' + st.cap + ' ml · ' + name + ' · ' + q.toLocaleString() + ' pcs</div>' +
+    '<div class="big">Get a quote</div>' +
+    '<p class="fine" style="color:#dcd8d0">Send this request and we will reply within 24 hours with a written quote and a free mockup. Over 3,000 pcs or several designs? Tell us and we will price it together.</p>';
+  const cn = COLORS.find(c => c.k === st.color).n;
+  const msg = "Hi Logozee, I'd like a quote:\n- Tumbler " + st.cap + ' ml, ' + cn + '\n- ' + name + (st.method === 'screen' ? ' (' + st.ink + ')' : '') +
+    '\n- Quantity: ' + q + " pcs\n- Destination: \nI'll attach my logo / mockup.";
+  $('sendwa').href = 'https://wa.me/8618820182440?text=' + encodeURIComponent(msg);
+  $('sendmail').href = 'mailto:bao@logozee.com?subject=' + encodeURIComponent('Quote request: ' + st.cap + ' ml tumbler, ' + q + ' pcs') + '&body=' + encodeURIComponent(msg);
+}
+function seg(id, key, cast) {
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    st[key] = cast ? cast(b.dataset.v) : b.dataset.v;
+    if (key === 'method') {
+      $('inkwrap').style.display = st.method === 'screen' ? 'grid' : 'none';
+      if (st.method === 'screen') $('ink').value = st.ink = (['white', 'pink'].includes(st.color) ? '#1d1d1b' : '#ffffff');
+    }
+    render();
+  });
+}
+function loadFile(f) {
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => { rawImg = im; processLogo(); render(); }; im.src = r.result; };
+  r.readAsDataURL(f);
+}
+function init() {
+  $('colors').innerHTML = COLORS.map(c => '<button data-v="' + c.k + '" title="' + c.n + '" style="background:' + c.hex + '"></button>').join('');
+  $('thumbs').innerHTML = COLORS.map(c => '<figure data-v="' + c.k + '"><canvas id="t_' + c.k + '" width="350" height="467"></canvas><p>' + c.n + '</p></figure>').join('');
+  $('colors').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.color = b.dataset.v; render(); } });
+  $('thumbs').addEventListener('click', e => { const f = e.target.closest('figure'); if (f) { st.color = f.dataset.v; render(); $('studio').scrollIntoView({ behavior: 'smooth' }); } });
+  seg('method', 'method'); seg('rot', 'rot', Number); seg('cap', 'cap', Number);
+  $('ink').addEventListener('input', e => { st.ink = e.target.value; render(); });
+  $('size').addEventListener('input', e => { st.size = +e.target.value; render(); });
+  $('pos').addEventListener('input', e => { st.pos = -e.target.value; render(); });
+  $('qty').addEventListener('input', price);
+  $('rmwhite').addEventListener('change', () => { processLogo(); render(); });
+  $('file').addEventListener('change', e => loadFile(e.target.files[0]));
+  const d = $('drop');
+  ['dragenter', 'dragover'].forEach(t => d.addEventListener(t, e => { e.preventDefault(); d.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => d.addEventListener(t, e => { e.preventDefault(); d.classList.remove('over'); }));
+  d.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+  $('dl').addEventListener('click', e => {
+    e.preventDefault();
+    try {
+      const c = document.createElement('canvas'); c.width = 700; c.height = 933;
+      const x = c.getContext('2d'); x.drawImage($('main'), 0, 0);
+      x.fillStyle = 'rgba(0,0,0,.45)'; x.font = '15px Arial'; x.fillText('Logozee mockup · for reference only · logozee.com', 20, 915);
+      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'logozee-mockup.png'; a.click(); });
+    } catch (err) { alert('Download is not available in this preview. Please take a screenshot instead.'); }
+  });
+  processLogo();
+  let n = 0;
+  COLORS.forEach(c => { const im = new Image(); im.onload = () => { if (++n === COLORS.length) render(); }; im.src = 'img/' + c.k + '.webp'; imgs[c.k] = im; });
+  render();
+}
+init();
+
+</script>
+</body>
+</html>
