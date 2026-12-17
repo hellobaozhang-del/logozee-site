@@ -133,7 +133,7 @@
 <style>
   :root{
     --bg:#f6f3ee; --paper:#ffffff; --ink:#1d1d1b; --muted:#5f5d58; --line:#e4dfd6;
-    --accent:#4f5d34; --accent-ink:#ffffff; --radius:14px;
+    --accent:#FF5C28; --accent-text:#C8430F; --accent-ink:#ffffff; --radius:14px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -156,7 +156,7 @@
   .btn.small{padding:8px 16px;font-size:14px}
   .hero{padding:72px 24px 40px}
   .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);font-weight:700;margin:0 0 14px}
   h1{font-size:clamp(38px,5.4vw,62px);line-height:1.04;letter-spacing:-.03em;margin:0 0 20px}
   .lead{font-size:19px;color:var(--muted);margin:0 0 30px;max-width:520px}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -192,7 +192,7 @@
   .mock figcaption{font-size:13px;color:var(--muted);margin-top:10px}
   .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
   .step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px}
-  .step::before{counter-increment:s;content:"0" counter(s);display:block;font-weight:800;color:var(--accent);font-size:14px;margin-bottom:10px}
+  .step::before{counter-increment:s;content:"0" counter(s);display:block;font-weight:800;color:var(--accent-text);font-size:14px;margin-bottom:10px}
   .step h3{margin:0 0 6px;font-size:16px}
   .step p{margin:0;color:var(--muted);font-size:14px}
   .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -252,7 +252,7 @@
   .draft{background:#f3d36b;color:#1d1d1b;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;margin-bottom:10px;display:none}
   .occ{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .occ div{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .occ small{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .occ small{color:var(--accent-text);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
   .occ h3{margin:6px 0 6px;font-size:18px}
   .occ p{margin:0;color:var(--muted);font-size:15px}
   .why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
