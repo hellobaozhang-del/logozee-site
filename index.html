@@ -32,7 +32,7 @@
     "addressRegion": "Zhejiang",
     "addressCountry": "CN"
    },
-   "description": "Trading and sourcing team in Yongkang, Zhejiang, China, working with partner factories. Supplies custom-logo stainless steel coffee tumblers (510 ml and 380 ml) to gift companies, cafés and brands, from 100 pcs.",
+   "description": "Trading and sourcing team in Yongkang, Zhejiang, China, working with partner factories. Supplies custom-logo stainless steel coffee tumblers (500 ml and 380 ml) to gift companies, cafés and brands, from 100 pcs.",
    "areaServed": [
     "Malaysia",
     "Singapore",
@@ -61,7 +61,7 @@
     "https://logozee.com/img/black.webp",
     "https://logozee.com/img/group.webp"
    ],
-   "description": "510 ml and 380 ml double-wall vacuum insulated coffee tumbler, 304 stainless steel inner / 201 stainless steel outer, PP lid and silicone seal. Custom logo by laser engraving, screen print or full-colour print. Minimum order 100 pcs per design, stock colours can be mixed. Samples available."
+   "description": "500 ml and 380 ml double-wall coffee tumbler, ask for the 304 stainless steel inner / 201 stainless steel outer option, PP lid and silicone seal. Custom logo by laser engraving, screen print or full-colour print. Minimum order 100 pcs per design, stock colours can be mixed. Samples available."
   },
   {
    "@type": "FAQPage",
@@ -111,7 +111,7 @@
      "name": "What is the tumbler made of?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "304 stainless steel inner and 201 stainless steel outer, double-wall vacuum insulated, with a PP lid and silicone seal."
+      "text": "Ask for a 304 stainless steel inner and 201 stainless steel outer, double-wall vacuum insulated, with a PP lid and silicone seal."
      }
     },
     {
@@ -288,6 +288,18 @@
     section{padding:60px 0}
     .hero{padding:40px 24px 20px}
   }
+#range{margin-top:52px;scroll-margin-top:88px}
+#range h3{font-size:clamp(24px,4vw,34px);margin:0}
+#range .rack{display:grid;gap:36px 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+#range .zoom{display:block;border-radius:16px;overflow:hidden;background:#ededed}
+#range .zoom img{display:block;width:100%;height:auto}
+#range h4{margin:4px 0 12px;font-size:19px}
+#range small{display:block;margin-top:16px;letter-spacing:.08em;color:var(--muted)}
+#range .choices{display:flex;gap:5px;margin:0 0 12px}
+#range button{cursor:pointer;border:2px solid transparent;background:white;border-radius:10px;overflow:hidden;padding:2px;width:15%;max-width:48px}
+#range button[aria-pressed=true],#range button:hover{border-color:currentColor}
+#range button img{width:100%;height:auto;display:block;border-radius:6px}
+#range .ask{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -297,7 +309,7 @@
     <a class="brand" href="#" aria-label="Logozee"><img src="img/logo.svg?v=7" alt="Logozee" width="145" height="34"></a>
     <ul>
       <li><a href="#studio">Design &amp; quote</a></li>
-      <li><a href="#product">Product</a></li>
+      <li><a href="#range">Range</a></li>
       <li><a href="#occasions">Occasions</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#how">How it works</a></li>
@@ -317,6 +329,7 @@
         <p class="lead">Branded stainless steel coffee tumblers for gift companies, cafés and corporate events. Upload your logo, see it on every colour and request a quote, or send it to us for a free mockup within 24 hours.</p>
         <div class="cta">
           <a class="btn primary" href="#studio">Try your logo now</a>
+          <a class="btn ghost" href="#range">Explore the range</a>
           <a class="btn ghost" href="https://wa.me/8618820182440?text=Hi%20Logozee%2C%20I%27d%20like%20a%20free%20mockup." target="_blank" rel="noopener">Chat on WhatsApp</a>
           <a class="btn ghost" href="https://wa.me/8618820182440?text=Hi%20Logozee%2C%20I%27d%20like%20to%20order%20a%20sample.%20Country%3A%20%20Colour%28s%29%3A%20%20With%20logo%3F%20" target="_blank" rel="noopener">Order a sample</a>
         </div>
@@ -328,7 +341,7 @@
       <div class="fact"><b>100 pcs</b><span>Minimum order per design</span></div>
       <div class="fact"><b>~7 days</b><span>Production after artwork approval</span></div>
       <div class="fact"><b>24 hours</b><span>Free digital mockup</span></div>
-      <div class="fact"><b>6 colours</b><span>Stock colours, confirmed per order</span></div>
+      <div class="fact"><b>5 colours</b><span>Shown here. Ask about stock</span></div>
     </div>
   </div>
 
@@ -368,7 +381,7 @@
           <div class="ctrl">
             <h3><i>4</i>Cup colour &amp; size</h3>
             <div class="sw" id="colors"></div>
-            <div class="seg" id="cap" style="margin-top:14px"><button data-v="510" class="on">510 ml</button><button data-v="380">380 ml</button></div>
+            <div class="seg" id="cap" style="margin-top:14px"><button data-v="500" class="on">500 ml</button><button data-v="380">380 ml</button></div>
           </div>
           <div class="ctrl">
             <h3><i>5</i>Quantity</h3>
@@ -404,13 +417,74 @@
       </div>
       <p class="sub" style="margin:14px 0 0;font-size:14px">Also available in blue. Gradient finishes on request.</p>
       <div class="spec">
-        <div><small>Capacity</small>510 ml / 380 ml</div>
-        <div><small>Body</small>304 stainless steel inner / 201 stainless steel outer</div>
+        <div><small>Capacity</small>500 ml / 380 ml · confirm final size with sample</div>
+        <div><small>Body option</small>304 stainless steel inner / 201 stainless steel outer</div>
         <div><small>Construction</small>Double-wall vacuum insulated</div>
         <div><small>Lid &amp; seal</small>PP lid, silicone seal</div>
         <div><small>Options</small>Gradient colour, carry strap, custom gift box</div>
         <div><small>Samples</small>Available. Sample and courier paid by buyer, deductible from your bulk order</div>
       </div>
+<div id="range">
+<p class="eyebrow">Colour guide</p><h3>Find a style for your project</h3>
+<p class="sub">Choose a colour, then open the image for a closer look. Send the reference, quantity and destination for a quote. These illustrations show design options. We confirm capacity, materials, stock colours and minimum order for each style.</p>
+<div class="rack"><article data-model="01" data-title="Tapered coffee cup">
+ <a class="zoom" href="img/range/01-teal.webp" target="_blank" rel="noopener"><img src="img/range/01-teal.webp" width="1000" height="1000" alt="Tapered coffee cup, Teal" loading="lazy"></a>
+ <small>REF 01 &nbsp; / &nbsp; <span aria-live="polite">Teal</span></small><h4>Tapered coffee cup</h4>
+ <div class="choices"><button type="button" aria-label="Teal" aria-pressed="true"><img width="48" height="48" src="img/range/01-teal.webp" loading="lazy" alt="Teal"></button><button type="button" aria-label="Black" aria-pressed="false"><img width="48" height="48" src="img/range/01-black.webp" loading="lazy" alt="Black"></button><button type="button" aria-label="Champagne" aria-pressed="false"><img width="48" height="48" src="img/range/01-champagne.webp" loading="lazy" alt="Champagne"></button><button type="button" aria-label="White" aria-pressed="false"><img width="48" height="48" src="img/range/01-white.webp" loading="lazy" alt="White"></button><button type="button" aria-label="Burgundy" aria-pressed="false"><img width="48" height="48" src="img/range/01-burgundy.webp" loading="lazy" alt="Burgundy"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%2001%20Teal">Request details ↗</a></article><article data-model="02a" data-title="Carry tumbler · short">
+ <a class="zoom" href="img/range/02a-sky.webp" target="_blank" rel="noopener"><img src="img/range/02a-sky.webp" width="1000" height="1000" alt="Carry tumbler · short, Sky" loading="lazy"></a>
+ <small>REF 02A &nbsp; / &nbsp; <span aria-live="polite">Sky</span></small><h4>Carry tumbler · short</h4>
+ <div class="choices"><button type="button" aria-label="Sky" aria-pressed="true"><img width="48" height="48" src="img/range/02a-sky.webp" loading="lazy" alt="Sky"></button><button type="button" aria-label="Raspberry" aria-pressed="false"><img width="48" height="48" src="img/range/02a-raspberry.webp" loading="lazy" alt="Raspberry"></button><button type="button" aria-label="White" aria-pressed="false"><img width="48" height="48" src="img/range/02a-white.webp" loading="lazy" alt="White"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%2002a%20Sky">Request details ↗</a></article><article data-model="02b" data-title="Carry tumbler · tall">
+ <a class="zoom" href="img/range/02b-pink.webp" target="_blank" rel="noopener"><img src="img/range/02b-pink.webp" width="1000" height="1000" alt="Carry tumbler · tall, Pink" loading="lazy"></a>
+ <small>REF 02B &nbsp; / &nbsp; <span aria-live="polite">Pink</span></small><h4>Carry tumbler · tall</h4>
+ <div class="choices"><button type="button" aria-label="Pink" aria-pressed="true"><img width="48" height="48" src="img/range/02b-pink.webp" loading="lazy" alt="Pink"></button><button type="button" aria-label="Charcoal" aria-pressed="false"><img width="48" height="48" src="img/range/02b-charcoal.webp" loading="lazy" alt="Charcoal"></button><button type="button" aria-label="Sage" aria-pressed="false"><img width="48" height="48" src="img/range/02b-sage.webp" loading="lazy" alt="Sage"></button><button type="button" aria-label="Orange" aria-pressed="false"><img width="48" height="48" src="img/range/02b-orange.webp" loading="lazy" alt="Orange"></button><button type="button" aria-label="Teal" aria-pressed="false"><img width="48" height="48" src="img/range/02b-teal.webp" loading="lazy" alt="Teal"></button><button type="button" aria-label="Lilac" aria-pressed="false"><img width="48" height="48" src="img/range/02b-lilac.webp" loading="lazy" alt="Lilac"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%2002b%20Pink">Request details ↗</a></article><article data-model="03a" data-title="Loop bottle · tall">
+ <a class="zoom" href="img/range/03a-rose-gold.webp" target="_blank" rel="noopener"><img src="img/range/03a-rose-gold.webp" width="1000" height="1000" alt="Loop bottle · tall, Rose-gold" loading="lazy"></a>
+ <small>REF 03A &nbsp; / &nbsp; <span aria-live="polite">Rose-gold</span></small><h4>Loop bottle · tall</h4>
+ <div class="choices"><button type="button" aria-label="Rose-gold" aria-pressed="true"><img width="48" height="48" src="img/range/03a-rose-gold.webp" loading="lazy" alt="Rose-gold"></button><button type="button" aria-label="Silver" aria-pressed="false"><img width="48" height="48" src="img/range/03a-silver.webp" loading="lazy" alt="Silver"></button><button type="button" aria-label="Bronze" aria-pressed="false"><img width="48" height="48" src="img/range/03a-bronze.webp" loading="lazy" alt="Bronze"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%2003a%20Rose-gold">Request details ↗</a></article><article data-model="03b" data-title="Loop bottle · short">
+ <a class="zoom" href="img/range/03b-blue.webp" target="_blank" rel="noopener"><img src="img/range/03b-blue.webp" width="1000" height="1000" alt="Loop bottle · short, Blue" loading="lazy"></a>
+ <small>REF 03B &nbsp; / &nbsp; <span aria-live="polite">Blue</span></small><h4>Loop bottle · short</h4>
+ <div class="choices"><button type="button" aria-label="Blue" aria-pressed="true"><img width="48" height="48" src="img/range/03b-blue.webp" loading="lazy" alt="Blue"></button><button type="button" aria-label="Black" aria-pressed="false"><img width="48" height="48" src="img/range/03b-black.webp" loading="lazy" alt="Black"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%2003b%20Blue">Request details ↗</a></article><article data-model="04" data-title="Grip coffee cup">
+ <a class="zoom" href="img/range/04-black.webp" target="_blank" rel="noopener"><img src="img/range/04-black.webp" width="1000" height="1000" alt="Grip coffee cup, Black" loading="lazy"></a>
+ <small>REF 04 &nbsp; / &nbsp; <span aria-live="polite">Black</span></small><h4>Grip coffee cup</h4>
+ <div class="choices"><button type="button" aria-label="Black" aria-pressed="true"><img width="48" height="48" src="img/range/04-black.webp" loading="lazy" alt="Black"></button><button type="button" aria-label="Olive" aria-pressed="false"><img width="48" height="48" src="img/range/04-olive.webp" loading="lazy" alt="Olive"></button><button type="button" aria-label="Petrol" aria-pressed="false"><img width="48" height="48" src="img/range/04-petrol.webp" loading="lazy" alt="Petrol"></button><button type="button" aria-label="Red" aria-pressed="false"><img width="48" height="48" src="img/range/04-red.webp" loading="lazy" alt="Red"></button><button type="button" aria-label="Ivory" aria-pressed="false"><img width="48" height="48" src="img/range/04-ivory.webp" loading="lazy" alt="Ivory"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%2004%20Black">Request details ↗</a></article><article data-model="05" data-title="Strap flask">
+ <a class="zoom" href="img/range/05-gold.webp" target="_blank" rel="noopener"><img src="img/range/05-gold.webp" width="1000" height="1000" alt="Strap flask, Gold" loading="lazy"></a>
+ <small>REF 05 &nbsp; / &nbsp; <span aria-live="polite">Gold</span></small><h4>Strap flask</h4>
+ <div class="choices"><button type="button" aria-label="Gold" aria-pressed="true"><img width="48" height="48" src="img/range/05-gold.webp" loading="lazy" alt="Gold"></button><button type="button" aria-label="Brown" aria-pressed="false"><img width="48" height="48" src="img/range/05-brown.webp" loading="lazy" alt="Brown"></button><button type="button" aria-label="Red-black" aria-pressed="false"><img width="48" height="48" src="img/range/05-red-black.webp" loading="lazy" alt="Red-black"></button><button type="button" aria-label="Steel" aria-pressed="false"><img width="48" height="48" src="img/range/05-steel.webp" loading="lazy" alt="Steel"></button><button type="button" aria-label="Blue-steel" aria-pressed="false"><img width="48" height="48" src="img/range/05-blue-steel.webp" loading="lazy" alt="Blue-steel"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%2005%20Gold">Request details ↗</a></article><article data-model="06" data-title="Flip-top travel cup">
+ <a class="zoom" href="img/range/06-pink.webp" target="_blank" rel="noopener"><img src="img/range/06-pink.webp" width="1000" height="1000" alt="Flip-top travel cup, Pink" loading="lazy"></a>
+ <small>REF 06 &nbsp; / &nbsp; <span aria-live="polite">Pink</span></small><h4>Flip-top travel cup</h4>
+ <div class="choices"><button type="button" aria-label="Pink" aria-pressed="true"><img width="48" height="48" src="img/range/06-pink.webp" loading="lazy" alt="Pink"></button><button type="button" aria-label="Black" aria-pressed="false"><img width="48" height="48" src="img/range/06-black.webp" loading="lazy" alt="Black"></button><button type="button" aria-label="Ivory-red" aria-pressed="false"><img width="48" height="48" src="img/range/06-ivory-red.webp" loading="lazy" alt="Ivory-red"></button><button type="button" aria-label="Ivory" aria-pressed="false"><img width="48" height="48" src="img/range/06-ivory.webp" loading="lazy" alt="Ivory"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%2006%20Pink">Request details ↗</a></article><article data-model="07" data-title="Slim carry flask">
+ <a class="zoom" href="img/range/07-green.webp" target="_blank" rel="noopener"><img src="img/range/07-green.webp" width="1000" height="1000" alt="Slim carry flask, Green" loading="lazy"></a>
+ <small>REF 07 &nbsp; / &nbsp; <span aria-live="polite">Green</span></small><h4>Slim carry flask</h4>
+ <div class="choices"><button type="button" aria-label="Green" aria-pressed="true"><img width="48" height="48" src="img/range/07-green.webp" loading="lazy" alt="Green"></button><button type="button" aria-label="Steel" aria-pressed="false"><img width="48" height="48" src="img/range/07-steel.webp" loading="lazy" alt="Steel"></button><button type="button" aria-label="Navy" aria-pressed="false"><img width="48" height="48" src="img/range/07-navy.webp" loading="lazy" alt="Navy"></button><button type="button" aria-label="Black" aria-pressed="false"><img width="48" height="48" src="img/range/07-black.webp" loading="lazy" alt="Black"></button><button type="button" aria-label="Peach" aria-pressed="false"><img width="48" height="48" src="img/range/07-peach.webp" loading="lazy" alt="Peach"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%2007%20Green">Request details ↗</a></article><article data-model="08" data-title="Table carafe">
+ <a class="zoom" href="img/range/08-red.webp" target="_blank" rel="noopener"><img src="img/range/08-red.webp" width="1000" height="1000" alt="Table carafe, Red" loading="lazy"></a>
+ <small>REF 08 &nbsp; / &nbsp; <span aria-live="polite">Red</span></small><h4>Table carafe</h4>
+ <div class="choices"><button type="button" aria-label="Red" aria-pressed="true"><img width="48" height="48" src="img/range/08-red.webp" loading="lazy" alt="Red"></button><button type="button" aria-label="Black" aria-pressed="false"><img width="48" height="48" src="img/range/08-black.webp" loading="lazy" alt="Black"></button><button type="button" aria-label="Cream" aria-pressed="false"><img width="48" height="48" src="img/range/08-cream.webp" loading="lazy" alt="Cream"></button><button type="button" aria-label="Sage" aria-pressed="false"><img width="48" height="48" src="img/range/08-sage.webp" loading="lazy" alt="Sage"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%2008%20Red">Request details ↗</a></article><article data-model="P04" data-title="Faceted coffee cup">
+ <a class="zoom" href="img/range/p04-olive.webp" target="_blank" rel="noopener"><img src="img/range/p04-olive.webp" width="1000" height="1000" alt="Faceted coffee cup, Olive" loading="lazy"></a>
+ <small>REF P04 &nbsp; / &nbsp; <span aria-live="polite">Olive</span></small><h4>Faceted coffee cup</h4>
+ <div class="choices"><button type="button" aria-label="Olive" aria-pressed="true"><img width="48" height="48" src="img/range/p04-olive.webp" loading="lazy" alt="Olive"></button><button type="button" aria-label="Slate" aria-pressed="false"><img width="48" height="48" src="img/range/p04-slate.webp" loading="lazy" alt="Slate"></button><button type="button" aria-label="Cream" aria-pressed="false"><img width="48" height="48" src="img/range/p04-cream.webp" loading="lazy" alt="Cream"></button><button type="button" aria-label="Pink" aria-pressed="false"><img width="48" height="48" src="img/range/p04-pink.webp" loading="lazy" alt="Pink"></button><button type="button" aria-label="Black" aria-pressed="false"><img width="48" height="48" src="img/range/p04-black.webp" loading="lazy" alt="Black"></button></div>
+ <a class="ask" href="mailto:bao@logozee.com?subject=Enquiry%20for%20P04%20Olive">Request details ↗</a></article></div></div>
+<script>
+document.querySelectorAll('#range article').forEach(card=>{
+ const zoom=card.querySelector('.zoom'),hero=zoom.querySelector('img'),ask=card.querySelector('.ask');
+ card.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+ const {src,alt}=b.querySelector('img');
+ hero.src=zoom.href=src;
+ hero.alt=card.dataset.title+', '+alt;
+ card.querySelector('span').textContent=alt;
+ card.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
+ ask.href='mailto:bao@logozee.com?subject='+encodeURIComponent('Enquiry for '+card.dataset.model+' '+alt);
+ }));
+});
+</script>
       <h3 style="margin:56px 0 6px;font-size:24px">More drinkware</h3>
       <p class="sub" style="margin:0 0 20px">A selection of our current range, all available with your logo from 100 pcs. Looking for something else? Ask us and we'll source options.</p>
       <div class="more">
@@ -418,7 +492,7 @@
         <figure><img src="img/more_giftset.webp" width="640" height="640" alt="500 ml vacuum flask gift set with cups" loading="lazy"><h4>Flask gift set 500 ml</h4><p>Flask with cup lid and 2 extra cups. Six colours. Ideal for corporate and Ramadan gifting.</p></figure>
         <figure><img src="img/more_bottle.webp" width="640" height="640" alt="Stainless steel strap bottle" loading="lazy"><h4>Strap bottle 800 / 1000 ml</h4><p>Carry strap on the lid. Black, red, gold, blue, natural steel.</p></figure>
       </div>
-      <p class="sub" style="margin:14px 0 0;font-size:14px">Reference photos. Specs confirmed in each quotation. <a href="logozee-catalogue.pdf" target="_blank" rel="noopener">Download the catalogue (PDF)</a></p>
+      <p class="sub" style="margin:14px 0 0;font-size:14px">Reference photos. Specs confirmed in each quotation. <a href="logozee-catalogue.pdf" target="_blank" rel="noopener">Earlier range PDF (some sizes differ)</a></p>
     </div>
   </section>
 
@@ -521,7 +595,7 @@
       <details><summary>How do I get a price?</summary><p>Send us your logo, quantity, colour and destination by WhatsApp or email. We reply within 24 hours with a written quote and a free mockup. Prices depend on quantity, print method and shipping.</p></details>
       <details><summary>Can I get a sample first?</summary><p>Yes. You can order a single cup with your logo, or a set of blank cups in our stock colours. Message us with your country and we will confirm the sample cost and courier options within 24 hours. The sample cost can be deducted from your bulk order.</p></details>
       <details><summary>What logo file do you need?</summary><p>A vector file (AI, PDF or SVG) is best for production. A clear PNG or JPG is enough for the mockup, and we will tell you if we need a better file.</p></details>
-      <details><summary>What is the tumbler made of?</summary><p>304 stainless steel inner and 201 stainless steel outer, double-wall vacuum insulated, with a PP lid and silicone seal.</p></details>
+      <details><summary>What is the tumbler made of?</summary><p>Ask for a 304 stainless steel inner and 201 stainless steel outer, double-wall vacuum insulated, with a PP lid and silicone seal.</p></details>
       <details><summary>How do I know the order will come out right?</summary><p>You approve every step before we move on. First a digital mockup, then photos or a short video of the first finished cup with your logo before bulk production starts. If anything has to change (lid, colour, logo position or packaging), we ask you in writing first and only go ahead with your approval.</p></details>
       <details><summary>Do you ship to my country?</summary><p>We arrange sea or air freight and quote shipping together with your order. Tell us your city when you ask for a quote.</p></details>
     </div>
@@ -564,7 +638,7 @@ const COLORS = [
 // logo area on the 700x933 product photos (flat front panel)
 const AREA = { cx: 350, cy: 548, w: 180, h: 250 };
 
-const st = { method: 'laser', ink: '#ffffff', size: 70, pos: 0, rot: 0, color: 'black', cap: 510, qty: 300, logo: null };
+const st = { method: 'laser', ink: '#ffffff', size: 70, pos: 0, rot: 0, color: 'black', cap: 500, qty: 300, logo: null };
 const imgs = {};
 const $ = id => document.getElementById(id);
 
