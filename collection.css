@@ -116,3 +116,33 @@ section,footer{padding:44px var(--pad)}
 #faq h2{margin-bottom:25px;grid-row:auto}
 .tools{width:100%}.tools select,.tools input{font-size:16px}.steps{gap:14px}footer{gap:28px}
 }
+
+#occasions{background:var(--paper)}
+#occasions h3{margin:0}
+#occasions .steps>div{display:flex;flex-direction:column}
+#occasions a{margin-top:auto;font-size:14px;font-weight:500}
+#grid{align-items:start}
+.trade{font-size:14px;padding:15px 0;margin:0 0 18px;border-block:1px solid var(--line)}
+.trade dl{margin:12px 0}
+.trade dl div{display:grid;grid-template-columns:40% 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.trade dt{color:#565e53}
+.trade dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.trade p{font-size:13px;margin:10px 0 0}
+.trade aside{padding:16px;background:#ecefe9;margin-top:16px}
+.trade aside a{display:inline-block;margin-top:12px}
+@media(max-width:720px){#occasions .steps{gap:28px;margin-top:26px}}
+
+@media(min-width:721px){#occasions .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
+@media(min-width:1200px){#occasions .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5vw}}
+
+.materials{min-width:0;margin:20px 0;padding:16px;border:1px solid #c9cdc5;border-radius:6px}
+.materials legend{padding:0 6px;font-weight:500}
+.materials small{margin:0}
+@container (max-width:390px){.materials .pair{flex-direction:column;gap:0}.materials .pair>label:not([hidden]){flex:auto}}
+
+.buyer{margin:0 0 18px;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+.buyer div{display:grid;grid-template-columns:34% 1fr;gap:10px;padding:5px 0}
+.buyer dt{color:#565e53}
+.buyer dd{margin:0;text-align:right;text-wrap:pretty}
+#grid .variants span{color:#565e53}
+#grid .try{font-weight:500}

@@ -39,31 +39,73 @@ function tinted() {
   return c;
 }
 const $=id=>document.getElementById(id);
-const steel='304 stainless steel inside, 201 outside.';
+const steel='Example only: 304 stainless steel liner and 201 outer shell. Both grades can be customised.';
 const variant=(id,size,colours,y,w,h,x=50)=>({id,size,colours:colours.split(' '),x,y,w,h});
 const products=[
  ['Tapered coffee cup','Cups',steel,[variant('01','500 ml','Teal Black Champagne White Burgundy',64,15,17)]],
  ['Loop bottle','Bottles',steel,[variant('03-550','550 ml','Rose-gold Silver Bronze Blue Black',59,12,35),variant('03-420','420 ml','Rose-gold Silver Bronze Blue Black',60,13,29)]],
  ['Faceted coffee tumbler','Cups','Double-wall construction with a PP lid and silicone seal. Preview shows the 510 ml body.', ['510 ml','380 ml'].map(size=>variant('p04',size,'Olive Slate Cream Pink Black',58,12,27))],
- ['Carry tumbler','Tumblers','Folding handle. Confirm capacity and lid type when ordering.',[variant('02b','Tall','Pink Charcoal Sage Orange Teal Lilac',47,13,13),variant('02a','Short','Sky Raspberry White',47,14,10)]],
+ ['Carry tumbler','Tumblers','Folding handle. We confirm capacity and lid type with your quote.',[variant('02b','Tall','Pink Charcoal Sage Orange Teal Lilac',47,13,13),variant('02a','Short','Sky Raspberry White',47,14,10)]],
  ['Grip coffee cup','Cups','Textured grip. '+steel,[variant('04','500 ml','Black Olive Petrol Red Ivory',38,15,8)]],
  ['Slim carry flask','Bottles','Side loop on the lid. Ask about gift packaging.',[variant('07','Slim','Green Steel Navy Black Peach',60,11,32,53)]],
- ['Flip-top travel cup','Cups','Wrist strap and flip lid. Confirm capacity with your sample.',[variant('06','Flip lid','Pink Black Ivory-red Ivory',58,15,26,47)]],
- ['Strap flask','Bottles','Metallic finish with a wrist strap. Ask about capacity options.',[variant('05','Wrist strap','Gold Brown Red-black Steel Blue-steel',60,13,30,46)]],
+ ['Flip-top travel cup','Cups','Wrist strap and flip lid. We confirm capacity with your quote.',[variant('06','Flip lid','Pink Black Ivory-red Ivory',58,15,26,47)]],
+ ['Strap flask','Bottles','Metallic finish with a wrist strap. We confirm capacity with your quote.',[variant('05','Wrist strap','Gold Brown Red-black Steel Blue-steel',60,13,30,46)]],
  ['Table carafe','Carafes','Temperature display. Battery and shipping requirements checked before quotation.',[variant('08','1 litre','Red Black Cream Sage',63,18,24,44)]]
 ];
 const path=(v,c='all')=>'img/range/'+v.id+'-'+c.toLowerCase()+'.webp';
 const option=(name,i)=>new Option(name,i);
 const setOptions=(el,items)=>el.replaceChildren(...items.map(option));
 const title=c=>c.replace('-',' ');
+const packs={
+ '01':['49 × 49 × 33','12.5','15.1 × 8.9','9.4 × 9.4 × 15.4','200'],
+ '03-550':['72.5 × 36.5 × 27.5','15.2','25 × 6.9','7.3 × 7.15 × 25.8','250'],
+ '03-420':[null,'12.9'],
+ '04':['47.5 × 47.5 × 38','14.7','16.9 × 9.1 × 9.1','9.2 × 9.2 × 18','240'],
+ '08':['89 × 29.5 × 47','19'],
+ P04:['46.5 × 46.5 × 36.5','14.5'],
+ P05:[null,'13.1']
+};
+const ref=v=>v.id==='p04'?(v.size==='380 ml'?'P05':'P04'):'LZ-'+v.id.toUpperCase();
+function buyerSummary(v){
+ const capacity=/ml|litre/.test(v.size)?v.size:'Confirmed with quote';
+ const minimum=v.id==='p04'?'100 units per design':'Confirmed with quote';
+ return [['Capacity',capacity],['Stainless steel','201 / 304 / 316 on request'],['MOQ',minimum],['Branding','Laser engraving, screen or full-colour print']]
+   .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
+}
+function packing(v){
+ const id=ref(v),pack=packs[id],rows=[];
+ const row=(key,value)=>{if(value)rows.push('<div><dt>'+key+'</dt><dd>'+value+'</dd></div>')};
+ row('Logozee reference',id);
+ row(/ml|litre/.test(v.size)?'Capacity':'Style',v.size);
+ if(pack){
+ const [carton,gross,body,box,weight]=pack;
+ if(v.id!=='08')row('Example only','304 liner / 201 shell');
+ if(body)row('Product size',body+' cm');
+ if(weight)row('Unit weight','Approx. '+weight+' g');
+ if(box)row('Individual box',box+' cm');
+ if(id==='08')row('Packaging','Individual printed box');
+ row('Units per carton',id==='08'?20:50);
+ row('Outer carton',carton?carton+' cm':'We confirm before shipping');
+ row('Gross per carton','Approx. '+gross+' kg');
+ }
+ row('Custom materials','Choose liner and shell grades separately. We confirm the combination with your quote.');
+ row('Preview colours',v.colours.map(title).join(', '));
+
+ const note=pack?'Indicative figures for standard packing. Confirm colours and final carton measurements before booking freight.':'We’ll include unit weight, box dimensions and carton details in your quote for the selected style.';
+ const alt=id==='P05'?'<aside><strong>Separate 380 ml option</strong><p>Ask for the 15.5 × 8.6 cm model. Example only: 304 liner and 201 shell. Other grades on request. Approx. 210 g each. Individual box 9.1 × 15.8 cm. Black, blue, white or pink.</p><p>50 per carton · 47.5 × 47.5 × 33.5 cm · approx. 13.1 kg gross. This option is not pictured.</p><a href="mailto:bao@logozee.com?subject=380%20ml%20alternative%20-%2015.5%20x%208.6%20cm">Enquire about this option ↗</a></aside>':'';
+ return '<dl>'+rows.join('')+'</dl><p>'+note+'</p>'+alt;
+}
 const cards=products.map(([name,category,info,variants],i)=>{
  const card=document.createElement('article');
  if(i===1)card.id='loop-bottle';
- card.innerHTML='<a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><a class="try" href="#studio">Personalise <span>↗</span></a>';
+ card.innerHTML='<a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><dl class="buyer"></dl><details class="trade"><summary>Specifications &amp; packing</summary><div class="packing"></div></details><a class="try" href="#studio">Personalise &amp; enquire <span>↗</span></a>';
  const find=s=>card.querySelector(s);
  let pick=0,colour='all';
  function display(){
    const v=variants[pick];
+   if(variants.length===1)find('.variants span').textContent=colour==='all'?v.colours.length+' colours shown':title(colour);
+   find('.buyer').innerHTML=buyerSummary(v);
+   find('.packing').innerHTML=packing(v);
    find('img').src=find('.photo').href=path(v,colour);
    find('img').alt=name+', '+v.size+', '+title(colour);
    find('.choices').replaceChildren();
@@ -93,6 +135,10 @@ const cards=products.map(([name,category,info,variants],i)=>{
  for(const btn of $('filters').children)btn.setAttribute('aria-pressed',String(btn===b))};
  $('filters').append(b);
 });
+document.querySelectorAll('[data-use]').forEach(link=>link.onclick=()=>{
+ $('purpose').value=link.dataset.use;
+ Array.from($('filters').children).find(b=>b.textContent===link.dataset.group).click();
+});
 const st={logo:null},photo=new Image(),sample=new Image();
 let v,colour;
 setOptions($('model'),products.map(p=>p[0]));
@@ -102,6 +148,7 @@ function selectProduct(i,j=0,c='all'){
  $('variant').disabled=variants.length===1;
  setOptions($('colour'),v.colours.map(title));$('colour').value=Math.max(0,v.colours.indexOf(c));
  $('spec').textContent=info;
+ $('packing').innerHTML=packing(v);
  $('qty').min=i===2?100:1;
  $('minimum').textContent=i===2?'Minimum 100 pieces per design. Mix available colours.':'Minimum quantity confirmed with your quote.';
  changeColour();
@@ -130,7 +177,7 @@ function render(){
 function quote(e){
  if(!$('qty').reportValidity()){e.preventDefault();return}
  const desc=$('caption').textContent;
- const msg=['Hi Logozee, please quote for',desc,'Finish: '+$('method').selectedOptions[0].textContent+(st.method==='screen'?' '+st.ink:''),'Quantity: '+$('qty').value,'Destination: '+$('city').value.trim(),'Orientation: '+$('rot').selectedOptions[0].textContent].join('\n');
+ const msg=['Hi Logozee, please quote for',desc+' ('+ref(v)+')',$('purpose').value?'Purpose: '+$('purpose').value:'','Inner liner: '+($('liner').value||'No preference'),'Outer shell: '+($('shell').value||'No preference'),'Please confirm material, unit and box dimensions, units per carton, gross weight and lead time.','Finish: '+$('method').selectedOptions[0].textContent+(st.method==='screen'?' '+st.ink:''),'Quantity: '+$('qty').value,'Destination: '+$('city').value.trim(),'Orientation: '+$('rot').selectedOptions[0].textContent].join('\n');
  e.currentTarget.href=e.currentTarget.id==='sendwa'?'https://wa.me/8618820182440?text='+encodeURIComponent(msg):'mailto:bao@logozee.com?subject='+encodeURIComponent('Quote request · '+desc)+'&body='+encodeURIComponent(msg);
 }
 $('sendwa').onclick=$('sendmail').onclick=quote;

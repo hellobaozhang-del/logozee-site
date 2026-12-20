@@ -61,7 +61,7 @@
     "https://logozee.com/img/range/p04-black.webp",
     "https://logozee.com/img/range/p04-all.webp"
    ],
-   "description": "510 ml and 380 ml double-wall coffee tumbler, ask for the 304 stainless steel inner / 201 stainless steel outer option, PP lid and silicone seal. Custom logo by laser engraving, screen print or full-colour print. Minimum order 100 pcs per design, stock colours can be mixed. Samples available."
+   "description": "510 ml and 380 ml double-wall coffee tumbler, with a PP lid and silicone seal. The example uses a 304 stainless steel liner and 201 outer shell. Custom grades including 201, 304 and 316 are available on request, subject to confirmation. Custom logo by laser engraving, screen print or full-colour print. Minimum order 100 pcs per design, stock colours can be mixed. Samples available."
   },
   {
    "@type": "FAQPage",
@@ -108,10 +108,10 @@
     },
     {
      "@type": "Question",
-     "name": "What is the Faceted coffee tumbler made of?",
+     "name": "Can I choose the stainless steel grade?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ask for a 304 stainless steel inner and 201 stainless steel outer, double-wall vacuum insulated, with a PP lid and silicone seal."
+      "text": "Yes. The materials shown are examples. For any style, you can request 201, 304 or 316 stainless steel for the inner liner and outer shell separately. We confirm available combinations for your design and order quantity before production."
      }
     },
     {
@@ -138,11 +138,11 @@
 <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=7" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png?v=7">
-<link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="collection.css?v=trade3">
 </head><body>
 <div class="bar">Custom drinkware for businesses &nbsp; · &nbsp; Free artwork proof within 24 hours</div>
 <header><a href="#" aria-label="Logozee home"><img width="141" height="33" src="img/logo.svg" alt="Logozee"></a>
-<nav><a href="#range">Collection</a><a href="#studio">Personalise</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+<nav><a href="#range">Collection</a><a href="#studio">Personalise</a><a href="#how">How it works</a><a href="#occasions">Business</a><a href="#faq">FAQ</a></nav>
 <a class="pill" href="#contact">Get a quote &nbsp; ↗</a></header>
 <main>
 <div class="hero"><img fetchpriority="high" src="img/coast.webp" width="2022" height="778" alt="Teal, burgundy and champagne coffee cups on sunlit stone">
@@ -150,6 +150,14 @@
 <h1>Your brand, <br>in good hands.</h1>
 <p>Personalised cups and bottles for cafés, corporate gifting and retail collections.</p>
 <a href="#range" class="pill light">Explore the collection &nbsp; ↓</a></div></div>
+<section id="occasions">
+<p class="eyebrow">Business orders</p><h2>What are you sourcing for?</h2>
+<div class="steps">
+<div><h3>Cafés &amp; retail</h3><p>Match cup sizes to your menu. Compare individual boxes and carton quantities for shelf space and restocking.</p><a href="#range" data-use="Cafés &amp; retail" data-group="Cups">Browse café cups ↓</a></div>
+<div><h3>Corporate gifts</h3><p>Build a welcome kit around a branded bottle. Ask about individual names, gift boxes and a sample for approval.</p><a href="#range" data-use="Corporate gifts" data-group="Bottles">Explore bottles ↓</a></div>
+<div><h3>Events &amp; promotions</h3><p>Plan a giveaway around your event date. Share the headcount and venue so we can check packing and delivery.</p><a href="#range" data-use="Events &amp; promotions" data-group="All">Compare all styles ↓</a></div>
+<div><h3>Wholesale &amp; distribution</h3><p>Compare units per carton and shipping weights. Include your destination and order volume for a packing plan.</p><a href="#range" data-use="Wholesale &amp; distribution" data-group="All">Review packing details ↓</a></div>
+</div></section>
 <section id="range"><div id="product"></div><p class="eyebrow">The collection</p>
 <div class="heading"><h2>Choose your style</h2><div id="filters" aria-label="Filter collection"></div></div>
 <div id="grid"></div>
@@ -159,7 +167,7 @@
 <div class="tools"><p class="eyebrow">Personalisation studio</p><h2>Make it yours</h2>
 <label>Product<select id="model"></select></label>
 <div class="pair"><label>Size or style<select id="variant"></select></label><label>Colour<select id="colour"></select></label></div>
-<p id="spec"></p>
+<p id="spec"></p><details class="trade"><summary>Specifications &amp; packing</summary><div id="packing"></div></details>
 <input type="file" hidden id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
 <div class="pair"><button id="upload">+ Upload logo</button><button id="reset">Use sample logo</button></div>
 <small id="status" role="status">Your artwork stays in this browser. PNG, JPG, WebP or SVG.</small>
@@ -167,6 +175,10 @@
 <div class="pair"><label>Finish<select id="method"><option value="laser">Laser engraving</option><option value="screen">Screen print</option><option value="full">Full colour</option></select></label><label>Orientation<select id="rot"><option value="0">Horizontal</option><option value="90">Vertical</option></select></label></div>
 <label id="inkwrap" hidden>Ink colour <input type="color" id="ink" value="#ffffff"></label>
 <div class="pair"><label>Logo size<input type="range" id="size" min="20" max="100" value="70"></label><label>Vertical position<input type="range" id="pos" min="-100" max="100" value="0"></label></div>
+<fieldset class="materials"><legend>Stainless steel preferences</legend>
+<div class="pair"><label>Inner liner<select id="liner"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label><label>Outer shell<select id="shell"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label></div>
+<small>Optional for every style. We’ll confirm the grade combination for your order.</small></fieldset>
+<label>Order purpose<select id="purpose"><option value="">Select if relevant</option><option>Cafés &amp; retail</option><option>Corporate gifts</option><option>Events &amp; promotions</option><option>Wholesale &amp; distribution</option></select></label>
 <div class="pair"><label>Quantity<input id="qty" type="number" min="1" value="300"></label><label>Destination<input id="city" placeholder="City, country" maxlength="90"></label></div>
 <p id="minimum"></p><button id="dl">Download preview ↓</button>
 <div class="pair"><a class="pill" id="sendmail" href="mailto:bao@logozee.com">Email enquiry ↗</a><a class="pill" id="sendwa" href="https://wa.me/8618820182440" target="_blank" rel="noopener">WhatsApp ↗</a></div>
@@ -176,7 +188,7 @@
 <div><b>02 &nbsp; Approve your sample</b><p>Review your digital proof and quote. Order a branded sample or a set of blank cups to compare colours.</p></div>
 <div><b>03 &nbsp; Confirm production</b><p>Check photos or video of the first finished piece before the full run. We arrange freight to your destination.</p></div></div></section>
 <section id="about"><p class="eyebrow">Yongkang, Zhejiang · China</p><h2>Meet Logozee</h2><p>We’re a drinkware sourcing team in Yongkang. Bao Zhang works directly with you and our partner factories on product selection, artwork, packaging and shipping.</p>
-<p id="occasions">Planning a staff welcome kit, a café launch or a seasonal gift? Ask about individual names and custom gift boxes.</p></section>
+<p>Planning a staff welcome kit, a café launch or a seasonal gift? Ask about individual names and custom gift boxes.</p></section>
   <section id="faq" class="alt">
     <div class="wrap">
       <p class="eyebrow">FAQ</p>
@@ -186,7 +198,7 @@
       <details><summary>How do I get a price?</summary><p>Send us your logo, quantity, colour and destination by WhatsApp or email. We reply within 24 hours with a written quote and a free mockup. Prices depend on quantity, print method and shipping.</p></details>
       <details><summary>Can I get a sample first?</summary><p>Yes. You can order a single cup with your logo, or a set of blank cups in our stock colours. Message us with your country and we will confirm the sample cost and courier options within 24 hours. The sample cost can be deducted from your bulk order.</p></details>
       <details><summary>What logo file do you need?</summary><p>A vector file (AI, PDF or SVG) is best for production. A clear PNG or JPG is enough for the mockup, and we will tell you if we need a better file.</p></details>
-      <details><summary>What is the Faceted coffee tumbler made of?</summary><p>Ask for a 304 stainless steel inner and 201 stainless steel outer, double-wall vacuum insulated, with a PP lid and silicone seal.</p></details>
+      <details><summary>Can I choose the stainless steel grade?</summary><p>Yes. The materials shown are examples. For any style, you can request 201, 304 or 316 stainless steel for the inner liner and outer shell separately. We confirm available combinations for your design and order quantity before production.</p></details>
       <details><summary>How do I know the order will come out right?</summary><p>You approve every step before we move on. First a digital mockup, then photos or a short video of the first finished cup with your logo before bulk production starts. If anything has to change (lid, colour, logo position or packaging), we ask you in writing first and only go ahead with your approval.</p></details>
       <details><summary>Do you ship to my country?</summary><p>We arrange sea or air freight and quote shipping together with your order. Tell us your city when you ask for a quote.</p></details>
     </div>
@@ -194,4 +206,4 @@
 
 </main>
 <footer id="contact"><div><p class="eyebrow">Contact Bao Zhang</p><h2>Let’s talk drinkware.</h2><p>Send your preferred style, quantity and destination for a written quote.</p><a class="pill light" href="#studio">Personalise &amp; enquire ↑</a></div><div><a href="mailto:bao@logozee.com">bao@logozee.com ↗</a><br><a href="https://wa.me/8618820182440">WhatsApp +86 188 2018 2440 ↗</a><br><a href="mailto:bao@logozee.com?subject=Sample%20request">Request a sample ↗</a></div><small>© 2026 Logozee · Yongkang Xinxi Industry &amp; Trade Co., Ltd.</small></footer>
-<script src="collection.js"></script></body></html>
+<script src="collection.js?v=trade3"></script></body></html>
