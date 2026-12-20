@@ -1,0 +1,160 @@
+function trim(c) {
+  const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data;
+  let a = c.width, b = c.height, r = -1, t = -1;
+  for (let y = 0; y < c.height; y++) for (let i = 0; i < c.width; i++) {
+    if (d[(y * c.width + i) * 4 + 3] > 12) { if (i < a) a = i; if (i > r) r = i; if (y < b) b = y; if (y > t) t = y; }
+  }
+  if (r < 0) return c;
+  const o = document.createElement('canvas'); o.width = r - a + 1; o.height = t - b + 1;
+  o.getContext('2d').drawImage(c, a, b, o.width, o.height, 0, 0, o.width, o.height);
+  return o;
+}
+let rawImg = null;
+function processLogo() {
+  if (!rawImg) { st.logo = null; return; }
+  const m = 900, s = Math.min(1, m / Math.max(rawImg.width, rawImg.height));
+  const c = document.createElement('canvas'); c.width = Math.round(rawImg.width * s) || 600; c.height = Math.round(rawImg.height * s) || 600;
+  const x = c.getContext('2d'); x.drawImage(rawImg, 0, 0, c.width, c.height);
+  if ($('rmwhite').checked) {
+    const id = x.getImageData(0, 0, c.width, c.height), d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const mn = Math.min(d[i], d[i + 1], d[i + 2]);
+      if (mn > 238) d[i + 3] = 0; else if (mn > 215) d[i + 3] = Math.min(d[i + 3], Math.round((238 - mn) / 23 * 255));
+    }
+    x.putImageData(id, 0, 0);
+  }
+  st.logo = trim(c);
+}
+function tinted() {
+  const L = st.logo, c = document.createElement('canvas'); c.width = L.width; c.height = L.height;
+  const x = c.getContext('2d'); x.drawImage(L, 0, 0);
+  if (st.method === 'full') return c;
+  x.globalCompositeOperation = 'source-in';
+  if (st.method === 'laser') {
+    const g = x.createLinearGradient(0, 0, c.width, c.height);
+    g.addColorStop(0, '#e2e2de'); g.addColorStop(.5, '#b4b4b0'); g.addColorStop(1, '#d4d4d0');
+    x.fillStyle = g;
+  } else x.fillStyle = st.ink;
+  x.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+const $=id=>document.getElementById(id);
+const steel='304 stainless steel inside, 201 outside.';
+const variant=(id,size,colours,y,w,h,x=50)=>({id,size,colours:colours.split(' '),x,y,w,h});
+const products=[
+ ['Tapered coffee cup','Cups',steel,[variant('01','500 ml','Teal Black Champagne White Burgundy',64,15,17)]],
+ ['Loop bottle','Bottles',steel,[variant('03-550','550 ml','Rose-gold Silver Bronze Blue Black',59,12,35),variant('03-420','420 ml','Rose-gold Silver Bronze Blue Black',60,13,29)]],
+ ['Faceted coffee tumbler','Cups','Double-wall construction with a PP lid and silicone seal. Preview shows the 510 ml body.', ['510 ml','380 ml'].map(size=>variant('p04',size,'Olive Slate Cream Pink Black',58,12,27))],
+ ['Carry tumbler','Tumblers','Folding handle. Confirm capacity and lid type when ordering.',[variant('02b','Tall','Pink Charcoal Sage Orange Teal Lilac',47,13,13),variant('02a','Short','Sky Raspberry White',47,14,10)]],
+ ['Grip coffee cup','Cups','Textured grip. '+steel,[variant('04','500 ml','Black Olive Petrol Red Ivory',38,15,8)]],
+ ['Slim carry flask','Bottles','Side loop on the lid. Ask about gift packaging.',[variant('07','Slim','Green Steel Navy Black Peach',60,11,32,53)]],
+ ['Flip-top travel cup','Cups','Wrist strap and flip lid. Confirm capacity with your sample.',[variant('06','Flip lid','Pink Black Ivory-red Ivory',58,15,26,47)]],
+ ['Strap flask','Bottles','Metallic finish with a wrist strap. Ask about capacity options.',[variant('05','Wrist strap','Gold Brown Red-black Steel Blue-steel',60,13,30,46)]],
+ ['Table carafe','Carafes','Temperature display. Battery and shipping requirements checked before quotation.',[variant('08','1 litre','Red Black Cream Sage',63,18,24,44)]]
+];
+const path=(v,c='all')=>'img/range/'+v.id+'-'+c.toLowerCase()+'.webp';
+const option=(name,i)=>new Option(name,i);
+const setOptions=(el,items)=>el.replaceChildren(...items.map(option));
+const title=c=>c.replace('-',' ');
+const cards=products.map(([name,category,info,variants],i)=>{
+ const card=document.createElement('article');
+ if(i===1)card.id='loop-bottle';
+ card.innerHTML='<a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><a class="try" href="#studio">Personalise <span>↗</span></a>';
+ const find=s=>card.querySelector(s);
+ let pick=0,colour='all';
+ function display(){
+   const v=variants[pick];
+   find('img').src=find('.photo').href=path(v,colour);
+   find('img').alt=name+', '+v.size+', '+title(colour);
+   find('.choices').replaceChildren();
+   ['all',...v.colours].forEach(c=>{
+     const b=document.createElement('button');
+     b.title=c==='all'?'All colours':title(c);
+     b.setAttribute('aria-label',b.title);
+     b.setAttribute('aria-pressed',String(colour===c));
+     if(c==='all')b.textContent='All';
+     else b.innerHTML='<img loading="lazy" alt="" src="'+path(v,c)+'">';
+     b.onclick=()=>{colour=c;display();find('.choices [aria-pressed=true]').focus({preventScroll:true})};
+     find('.choices').append(b);
+   });
+   find('.variants').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===pick)));
+ }
+ variants.forEach((v,j)=>{
+   const b=document.createElement(variants.length>1?'button':'span');b.textContent=v.size;
+   b.onclick=()=>{pick=j;if(!v.colours.includes(colour))colour='all';display()};
+   find('.variants').append(b);
+ });
+ find('.try').onclick=()=>selectProduct(i,pick,colour);
+ display();$('grid').append(card);return card;
+});
+['All',...new Set(products.map(p=>p[1]))].forEach((group,i)=>{
+ const b=document.createElement('button');b.textContent=group;b.setAttribute('aria-pressed',String(!i));
+ b.onclick=()=>{cards.forEach((card,j)=>card.hidden=!!i&&products[j][1]!==group);
+ for(const btn of $('filters').children)btn.setAttribute('aria-pressed',String(btn===b))};
+ $('filters').append(b);
+});
+const st={logo:null},photo=new Image(),sample=new Image();
+let v,colour;
+setOptions($('model'),products.map(p=>p[0]));
+function selectProduct(i,j=0,c='all'){
+ const [name,,info,variants]=products[i];v=variants[j];
+ $('model').value=i;setOptions($('variant'),variants.map(x=>x.size));$('variant').value=j;
+ $('variant').disabled=variants.length===1;
+ setOptions($('colour'),v.colours.map(title));$('colour').value=Math.max(0,v.colours.indexOf(c));
+ $('spec').textContent=info;
+ $('qty').min=i===2?100:1;
+ $('minimum').textContent=i===2?'Minimum 100 pieces per design. Mix available colours.':'Minimum quantity confirmed with your quote.';
+ changeColour();
+}
+function changeColour(){
+ colour=v.colours[+$('colour').value];
+ photo.src=path(v,colour);
+ $('caption').textContent=products[$('model').value][0]+' · '+v.size+' · '+title(colour);
+ render();
+}
+function render(){
+ const ctx=$('main').getContext('2d'),side=1254;
+ ctx.clearRect(0,0,side,side);
+ if(!photo.naturalWidth||!photo.complete)return;
+ ctx.drawImage(photo,0,0,side,side);
+ st.method=$('method').value;st.ink=$('ink').value;
+ $('inkwrap').hidden=st.method!=='screen';
+ if(!st.logo)return;
+ const art=tinted(),vertical=$('rot').value==='90';
+ const scale=side*$('size').value/10000*Math.min((vertical?v.h:v.w)/art.width,(vertical?v.w:v.h)/art.height);
+ const w=art.width*scale,h=art.height*scale;
+ const y=v.y-Number($('pos').value)/200*(v.h-(vertical?w:h)*100/side);
+ ctx.save();ctx.translate(v.x*side/100,y*side/100);
+ if(vertical)ctx.rotate(-Math.PI/2);ctx.drawImage(art,-w/2,-h/2,w,h);ctx.restore();
+}
+function quote(e){
+ if(!$('qty').reportValidity()){e.preventDefault();return}
+ const desc=$('caption').textContent;
+ const msg=['Hi Logozee, please quote for',desc,'Finish: '+$('method').selectedOptions[0].textContent+(st.method==='screen'?' '+st.ink:''),'Quantity: '+$('qty').value,'Destination: '+$('city').value.trim(),'Orientation: '+$('rot').selectedOptions[0].textContent].join('\n');
+ e.currentTarget.href=e.currentTarget.id==='sendwa'?'https://wa.me/8618820182440?text='+encodeURIComponent(msg):'mailto:bao@logozee.com?subject='+encodeURIComponent('Quote request · '+desc)+'&body='+encodeURIComponent(msg);
+}
+$('sendwa').onclick=$('sendmail').onclick=quote;
+$('model').onchange=()=>selectProduct(+$('model').value);
+$('variant').onchange=()=>selectProduct(+$('model').value,+$('variant').value,colour);
+$('colour').onchange=changeColour;
+for(const id of ['method','rot','size','pos','ink'])$(id).oninput=render;
+function refresh(){processLogo();render()}
+$('rmwhite').onchange=refresh;
+$('upload').onclick=()=>$('file').click();
+$('file').onchange=()=>{
+ const file=$('file').files[0];if(!file)return;
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{URL.revokeObjectURL(url);rawImg=img;refresh();$('status').textContent='Local preview · '+file.name};
+ img.onerror=()=>{URL.revokeObjectURL(url);$('status').textContent='Unable to open this file. Please try a PNG.'};
+ img.src=url;
+};
+$('reset').onclick=()=>{rawImg=sample;$('file').value='';$('status').textContent='Logozee sample artwork';refresh()};
+$('dl').onclick=()=>{
+ if(!photo.complete||!photo.naturalWidth)return;
+ const out=document.createElement('canvas');out.width=out.height=1254;
+ const ctx=out.getContext('2d');ctx.drawImage($('main'),0,0);
+ ctx.font='22px Arial';ctx.fillStyle='#555';ctx.fillText('Logozee · Digital preview · '+$('caption').textContent,30,1220);
+ const a=document.createElement('a');a.download='Logozee-'+v.id+'-'+colour+'.png';a.href=out.toDataURL();a.click();
+};
+photo.onload=render;sample.onload=()=>{if(!rawImg){rawImg=sample;refresh()}};sample.src='img/logo.svg';
+selectProduct(0);
