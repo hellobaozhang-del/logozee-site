@@ -111,6 +111,13 @@ section,footer{padding:44px var(--pad)}
 }
 
 #grid{align-items:start}
+@media(min-width:721px){
+ @supports(grid-template-rows:subgrid){
+  #grid{row-gap:0;margin-bottom:-46px}
+  #grid>article:not([hidden]){display:grid;grid-row:span 6;grid-template-rows:subgrid;align-self:stretch;min-width:0}
+  #grid .card-actions{margin-bottom:46px;align-self:start}
+ }
+}
 .trade{font-size:14px;padding:15px 0;margin:0 0 18px;border-block:1px solid var(--line)}
 .trade dl{margin:12px 0}
 .trade dl div{display:grid;grid-template-columns:40% 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}

@@ -45,12 +45,12 @@ const products=[
  ['Tapered coffee cup','Cups',steel,[variant('01','500 ml','Teal Black Champagne White Burgundy',64,15,17)]],
  ['Loop bottle','Bottles',steel,[variant('03-550','550 ml','Rose-gold Silver Bronze Blue Black',59,12,35),variant('03-420','420 ml','Rose-gold Silver Bronze Blue Black',60,13,29)]],
  ['Faceted coffee tumbler','Cups','Double-wall construction with a PP lid and silicone seal. Preview shows the 510 ml body.', ['510 ml','380 ml'].map(size=>variant('p04',size,'Olive Slate Cream Pink Black',58,12,27))],
- ['Carry tumbler','Tumblers','Folding handle. We confirm capacity and lid type with your quote.',[variant('02b','Tall','Pink Charcoal Sage Orange Teal Lilac',47,13,13),variant('02a','Short','Sky Raspberry White',47,14,10)]],
+ ['Carry tumbler','Tumblers','Folding handle.',[variant('02b','900 ml','Pink Charcoal Sage Orange Teal Lilac',47,13,13),variant('02a','600 ml','Sky Raspberry White',47,14,10)]],
  ['Grip coffee cup','Cups','Textured grip. '+steel,[variant('04','500 ml','Black Olive Petrol Red Ivory',38,15,8)]],
- ['Slim carry flask','Bottles','Side loop on the lid. Ask about gift packaging.',[variant('07','Slim','Green Steel Navy Black Peach',60,11,32,53)]],
- ['Flip-top travel cup','Cups','Wrist strap and flip lid. We confirm capacity with your quote.',[variant('06','Flip lid','Pink Black Ivory-red Ivory',58,15,26,47)]],
- ['Strap flask','Bottles','Metallic finish with a wrist strap. We confirm capacity with your quote.',[variant('05','Wrist strap','Gold Brown Red-black Steel Blue-steel',60,13,30,46)]],
- ['Table carafe','Carafes','Temperature display. Battery and shipping requirements checked before quotation.',[variant('08','1 litre','Red Black Cream Sage',63,18,24,44)]]
+ ['Slim carry flask','Bottles','Side loop on the lid. Ask about gift packaging.',[variant('07','500 ml','Green Steel Navy Black Peach',60,11,32,53)]],
+ ['Flip-top travel cup','Cups','Wrist strap and flip lid.',[variant('06','500 ml','Pink Black Ivory-red Ivory',58,15,26,47)]],
+ ['Strap flask','Bottles','Metallic finish with a wrist strap.',['800 ml','1,000 ml'].map(size=>variant('05',size,'Gold Brown Red-black Steel Blue-steel',60,13,30,46))],
+ ['Table carafe','Carafes','Temperature display. Battery and shipping requirements checked before quotation.',[variant('08','1,000 ml','Red Black Cream Sage',63,18,24,44)]]
 ];
 const path=(v,c='all')=>'img/range/'+v.id+'-'+c.toLowerCase()+'.webp';
 const option=(name,i)=>new Option(name,i);
@@ -67,16 +67,17 @@ const packs={
 };
 const ref=v=>v.id==='p04'?(v.size==='380 ml'?'P05':'P04'):'LZ-'+v.id.toUpperCase();
 function buyerSummary(v){
- const capacity=/ml|litre/.test(v.size)?v.size:'We’ll confirm';
- const minimum=v.id==='p04'?'100 units per design':'We’ll confirm';
- return [['Capacity',capacity],['Stainless steel','201 / 304 / 316 on request'],['MOQ',minimum],['Branding','Laser engraving, screen or full-colour print']]
+ const rows=[['Capacity',v.size],['Stainless steel','201 / 304 / 316 on request'],['MOQ','100 pcs']];
+ return rows.concat([['Branding','Laser engraving, screen or full-colour print']])
    .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
 }
 function packing(v){
  const id=ref(v),pack=packs[v.id]||packs[id],rows=[];
  const row=(key,value)=>{if(value)rows.push('<div><dt>'+key+'</dt><dd>'+value+'</dd></div>')};
  row('Logozee reference',id);
- row(/ml|litre/.test(v.size)?'Capacity':'Style',v.size);
+ row('Capacity',v.size);
+ row('Minimum order','100 pcs with or without a custom logo. Mix any in-stock colours.');
+ if(v.id==='05')row('Preview','Both capacities share the same colour preview.');
  if(pack){
  const [carton,gross,body,box,weight]=pack;
  if(v.id!=='08')row('Example only','304 liner / 201 shell');
@@ -85,7 +86,7 @@ function packing(v){
  if(box)row('Individual box',box+' cm');
  if(v.id==='08')row('Packaging','Individual printed box');
  row('Units per carton',v.id==='08'?20:50);
- row('Outer carton',carton?carton+' cm':'We’ll confirm with your quote');
+ if(carton)row('Outer carton',carton+' cm');
  row('Gross per carton','Approx. '+gross+' kg');
  }
  row('Custom materials','Choose liner and shell grades separately. We confirm the combination with your quote.');
@@ -98,7 +99,7 @@ function packing(v){
 const cards=products.map(([name,category,info,variants],i)=>{
  const card=document.createElement('article');
  if(i===1)card.id='loop-bottle';
- card.innerHTML='<div class="product-image"><a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><a class="pill light try" href="#studio">Preview logo</a></div><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><dl class="buyer"></dl><details class="trade"><summary>Specifications &amp; packing</summary><div class="packing"></div></details><button class="pill enquire">Get a quote</button>';
+ card.innerHTML='<div class="product-image"><a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><a class="pill light try" href="#studio">Preview logo</a></div><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><dl class="buyer"></dl><div class="card-actions"><details class="trade"><summary>Specifications &amp; packing</summary><div class="packing"></div></details><button class="pill enquire">Get a quote</button></div>';
  const find=s=>card.querySelector(s);
  let pick=0,colour='all';
  function display(){
@@ -245,8 +246,8 @@ let selection='';
 function describe(item,c='all'){
  selection=item?item.name+' · '+(c==='all'?'Colour undecided':title(c))+' · '+ref(item.variant):'Drinkware recommendations';
  $('item').textContent=selection;
- $('units').min=item?.i===2?100:1;
- $('limit').textContent=item?.i===2?'Minimum 100 units per design.':'Leave quantity blank to ask about minimums.';
+ $('units').min=100;
+ $('limit').textContent='Minimum 100 pcs with or without a custom logo. You can mix stock colours.';
 }
 let artwork='';
 function openQuote(i,j,c,studio=false){
@@ -265,10 +266,10 @@ function draft(e){
  if(!$('units').reportValidity()){e.preventDefault();return}
  const message=['Hello Logozee, please send a quote for:',selection,artwork,
  $('liner').value&&'Inner liner: '+$('liner').value,$('shell').value&&'Outer shell: '+$('shell').value,
- $('units').value?'Quantity: '+$('units').value:'Please advise the minimum order.',
+ $('units').value?'Quantity: '+$('units').value:'Quantity: undecided (minimum 100 pcs)',
  $('where').value.trim()&&'Destination: '+$('where').value.trim(),
  $('purpose').value&&'Purpose: '+$('purpose').value,$('notes').value.trim(),
- 'Please include capacity, packing details and lead time.'].filter(Boolean).join('\n');
+ 'Please include packing details and lead time.'].filter(Boolean).join('\n');
  const a=e.currentTarget;
  if(a.id==='copy'){
    const fallback=()=>{$('copied').textContent=message};
