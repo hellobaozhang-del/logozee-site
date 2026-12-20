@@ -67,13 +67,13 @@ const packs={
 };
 const ref=v=>v.id==='p04'?(v.size==='380 ml'?'P05':'P04'):'LZ-'+v.id.toUpperCase();
 function buyerSummary(v){
- const capacity=/ml|litre/.test(v.size)?v.size:'Confirmed with quote';
- const minimum=v.id==='p04'?'100 units per design':'Confirmed with quote';
+ const capacity=/ml|litre/.test(v.size)?v.size:'We’ll confirm';
+ const minimum=v.id==='p04'?'100 units per design':'We’ll confirm';
  return [['Capacity',capacity],['Stainless steel','201 / 304 / 316 on request'],['MOQ',minimum],['Branding','Laser engraving, screen or full-colour print']]
    .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
 }
 function packing(v){
- const id=ref(v),pack=packs[id],rows=[];
+ const id=ref(v),pack=packs[v.id]||packs[id],rows=[];
  const row=(key,value)=>{if(value)rows.push('<div><dt>'+key+'</dt><dd>'+value+'</dd></div>')};
  row('Logozee reference',id);
  row(/ml|litre/.test(v.size)?'Capacity':'Style',v.size);
@@ -83,9 +83,9 @@ function packing(v){
  if(body)row('Product size',body+' cm');
  if(weight)row('Unit weight','Approx. '+weight+' g');
  if(box)row('Individual box',box+' cm');
- if(id==='08')row('Packaging','Individual printed box');
- row('Units per carton',id==='08'?20:50);
- row('Outer carton',carton?carton+' cm':'We confirm before shipping');
+ if(v.id==='08')row('Packaging','Individual printed box');
+ row('Units per carton',v.id==='08'?20:50);
+ row('Outer carton',carton?carton+' cm':'We’ll confirm with your quote');
  row('Gross per carton','Approx. '+gross+' kg');
  }
  row('Custom materials','Choose liner and shell grades separately. We confirm the combination with your quote.');
@@ -98,7 +98,7 @@ function packing(v){
 const cards=products.map(([name,category,info,variants],i)=>{
  const card=document.createElement('article');
  if(i===1)card.id='loop-bottle';
- card.innerHTML='<a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><dl class="buyer"></dl><details class="trade"><summary>Specifications &amp; packing</summary><div class="packing"></div></details><a class="try" href="#studio">Personalise &amp; enquire <span>↗</span></a>';
+ card.innerHTML='<a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><dl class="buyer"></dl><details class="trade"><summary>Specifications &amp; packing</summary><div class="packing"></div></details><div class="actions"><button class="pill enquire">Get a quote</button><a class="pill try" href="#studio">Preview logo</a></div>';
  const find=s=>card.querySelector(s);
  let pick=0,colour='all';
  function display(){
@@ -126,9 +126,29 @@ const cards=products.map(([name,category,info,variants],i)=>{
    b.onclick=()=>{pick=j;if(!v.colours.includes(colour))colour='all';display()};
    find('.variants').append(b);
  });
- find('.try').onclick=()=>selectProduct(i,pick,colour);
+ const detail=find('details');
+ detail.name='collection-specs';
+ detail.append(Object.assign(document.createElement('button'),{className:'collapse',textContent:'Close details ↑',onclick:()=>{
+   detail.open=false;
+   find('summary').focus({preventScroll:true});
+   find('summary').scrollIntoView({block:'center'});
+ }}));
+ find('.try').onclick=()=>{detail.open=false;selectProduct(i,pick,colour)};
+ find('.enquire').onclick=()=>{detail.open=false;openQuote(i,pick,colour)};
  display();$('grid').append(card);return card;
 });
+document.addEventListener('click',e=>{
+ for(const d of document.querySelectorAll('#grid details[open]')){
+   if(!d.contains(e.target))d.open=false;
+ }
+});
+const watch=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+   const d=entry.target;
+   if(d.open&&!entry.isIntersecting&&(!d.contains(document.activeElement)||!document.activeElement.matches(":focus-visible")))d.open=false;
+ }
+});
+for(const d of document.querySelectorAll('#grid details'))watch.observe(d);
 ['All',...new Set(products.map(p=>p[1]))].forEach((group,i)=>{
  const b=document.createElement('button');b.textContent=group;b.setAttribute('aria-pressed',String(!i));
  b.onclick=()=>{cards.forEach((card,j)=>card.hidden=!!i&&products[j][1]!==group);
@@ -177,7 +197,7 @@ function render(){
 function quote(e){
  if(!$('qty').reportValidity()){e.preventDefault();return}
  const desc=$('caption').textContent;
- const msg=['Hi Logozee, please quote for',desc+' ('+ref(v)+')',$('purpose').value?'Purpose: '+$('purpose').value:'','Inner liner: '+($('liner').value||'No preference'),'Outer shell: '+($('shell').value||'No preference'),'Please confirm material, unit and box dimensions, units per carton, gross weight and lead time.','Finish: '+$('method').selectedOptions[0].textContent+(st.method==='screen'?' '+st.ink:''),'Quantity: '+$('qty').value,'Destination: '+$('city').value.trim(),'Orientation: '+$('rot').selectedOptions[0].textContent].join('\n');
+ const msg=['Hi Logozee, please quote for',desc+' ('+ref(v)+')',$('purpose').value?'Purpose: '+$('purpose').value:'','Inner liner: '+($('liner').value||'No preference'),'Outer shell: '+($('shell').value||'No preference'),'Please confirm material, unit and box dimensions, units per carton, gross weight and lead time.','Finish: '+$('method').selectedOptions[0].textContent+(st.method==='screen'?' '+st.ink:''),'Quantity: '+($('qty').value||'Please advise MOQ'),'Destination: '+($('city').value.trim()||'To be confirmed'),'Orientation: '+$('rot').selectedOptions[0].textContent].join('\n');
  e.currentTarget.href=e.currentTarget.id==='sendwa'?'https://wa.me/8618820182440?text='+encodeURIComponent(msg):'mailto:bao@logozee.com?subject='+encodeURIComponent('Quote request · '+desc)+'&body='+encodeURIComponent(msg);
 }
 $('sendwa').onclick=$('sendmail').onclick=quote;
@@ -205,3 +225,39 @@ $('dl').onclick=()=>{
 };
 photo.onload=render;sample.onload=()=>{if(!rawImg){rawImg=sample;refresh()}};sample.src='img/logo.svg';
 selectProduct(0);
+
+const quickItems=products.flatMap(([name,,,variants],i)=>variants.map((variant,j)=>({i,j,variant,name:name+' · '+variant.size})));
+setOptions($('which'),['Help me choose',...quickItems.map(x=>x.name)]);
+let selection='';
+function describe(item,c='all'){
+ selection=item?item.name+' · '+(c==='all'?'Colour undecided':title(c))+' · '+ref(item.variant):'Drinkware recommendations';
+ $('item').textContent=selection;
+ $('units').min=item?.i===2?100:1;
+ $('limit').textContent=item?.i===2?'Minimum 100 units per design.':'Leave quantity blank to ask about minimums.';
+}
+function openQuote(i,j,c){
+ const item=quickItems.find(x=>x.i===i&&x.j===j);
+ $('choose').hidden=!!item;
+ $('which').selectedIndex=quickItems.indexOf(item)+1;
+ describe(item,c);
+ $('copied').textContent='';
+ $('request').showModal();
+}
+$('quick').onclick=()=>openQuote();
+$('which').onchange=()=>describe(quickItems[$('which').selectedIndex-1]);
+$('dismiss').onclick=()=>$('request').close();
+function draft(e){
+ if(!$('units').reportValidity()){e.preventDefault();return}
+ const message=['Hello Logozee, please send a quote for:',selection,
+ $('units').value?'Quantity: '+$('units').value:'Please advise the minimum order.',
+ $('where').value.trim()&&'Destination: '+$('where').value.trim(),
+ $('purpose').value&&'Purpose: '+$('purpose').value,$('notes').value.trim(),
+ 'Please include capacity, packing details and lead time.'].filter(Boolean).join('\n');
+ const a=e.currentTarget;
+ if(a.id==='copy'){
+   const fallback=()=>{$('copied').textContent=message};
+   if(!navigator.clipboard)return fallback();
+   navigator.clipboard.writeText(message).then(()=>{$('copied').textContent='Enquiry copied.'},fallback);
+ }else a.href=(a.id==='chat'?'https://wa.me/8618820182440?text=':'mailto:bao@logozee.com?subject='+encodeURIComponent('Quote request · '+selection)+'&body=')+encodeURIComponent(message);
+}
+$('copy').onclick=$('chat').onclick=$('email').onclick=draft;

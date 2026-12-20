@@ -138,12 +138,24 @@
 <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=7" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png?v=7">
-<link rel="stylesheet" href="collection.css?v=trade3">
+<link rel="stylesheet" href="collection.css?v=trade4">
 </head><body>
 <div class="bar">Custom drinkware for businesses &nbsp; · &nbsp; Free artwork proof within 24 hours</div>
 <header><a href="#" aria-label="Logozee home"><img width="141" height="33" src="img/logo.svg" alt="Logozee"></a>
 <nav><a href="#range">Collection</a><a href="#studio">Personalise</a><a href="#how">How it works</a><a href="#occasions">Business</a><a href="#faq">FAQ</a></nav>
-<a class="pill" href="#contact">Get a quote &nbsp; ↗</a></header>
+<button class="pill" id="quick">Get a quote ↗</button></header>
+<dialog id="request" aria-labelledby="request-title">
+<button id="dismiss" aria-label="Close enquiry">×</button>
+<h2 id="request-title">Request a quote</h2>
+<p id="item"></p>
+<label id="choose">Product<select id="which"></select></label>
+<div class="pair"><label>Quantity<input id="units" type="number" inputmode="numeric" min="1" placeholder="Units"></label><label>Destination<input id="where" maxlength="90" placeholder="City, country"></label></div>
+<small id="limit"></small>
+<label>Requirements (optional)<textarea id="notes" rows="2" maxlength="450" placeholder="Steel grades, logo, packaging or delivery date"></textarea></label>
+<p class="hint">No logo needed. Choose an app to review your draft before sending.</p>
+<div class="actions"><a class="pill" href="https://wa.me/8618820182440" id="chat" target="_blank" rel="noopener">WhatsApp ↗</a><a class="pill" id="email" href="mailto:bao@logozee.com">Email ↗</a></div>
+<button id="copy">Copy enquiry</button><small id="copied" role="status"></small>
+</dialog>
 <main>
 <div class="hero"><img fetchpriority="high" src="img/coast.webp" width="2022" height="778" alt="Teal, burgundy and champagne coffee cups on sunlit stone">
 <div><p class="eyebrow">Logozee &nbsp; / &nbsp; Custom drinkware</p>
@@ -179,7 +191,7 @@
 <div class="pair"><label>Inner liner<select id="liner"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label><label>Outer shell<select id="shell"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label></div>
 <small>Optional for every style. We’ll confirm the grade combination for your order.</small></fieldset>
 <label>Order purpose<select id="purpose"><option value="">Select if relevant</option><option>Cafés &amp; retail</option><option>Corporate gifts</option><option>Events &amp; promotions</option><option>Wholesale &amp; distribution</option></select></label>
-<div class="pair"><label>Quantity<input id="qty" type="number" min="1" value="300"></label><label>Destination<input id="city" placeholder="City, country" maxlength="90"></label></div>
+<div class="pair"><label>Quantity<input id="qty" type="number" min="1" placeholder="Units" inputmode="numeric"></label><label>Destination<input id="city" placeholder="City, country" maxlength="90"></label></div>
 <p id="minimum"></p><button id="dl">Download preview ↓</button>
 <div class="pair"><a class="pill" id="sendmail" href="mailto:bao@logozee.com">Email enquiry ↗</a><a class="pill" id="sendwa" href="https://wa.me/8618820182440" target="_blank" rel="noopener">WhatsApp ↗</a></div>
 <small>Attach your downloaded preview to your message. We confirm the finish and placement before production.</small></div></section>
@@ -205,5 +217,5 @@
   </section>
 
 </main>
-<footer id="contact"><div><p class="eyebrow">Contact Bao Zhang</p><h2>Let’s talk drinkware.</h2><p>Send your preferred style, quantity and destination for a written quote.</p><a class="pill light" href="#studio">Personalise &amp; enquire ↑</a></div><div><a href="mailto:bao@logozee.com">bao@logozee.com ↗</a><br><a href="https://wa.me/8618820182440">WhatsApp +86 188 2018 2440 ↗</a><br><a href="mailto:bao@logozee.com?subject=Sample%20request">Request a sample ↗</a></div><small>© 2026 Logozee · Yongkang Xinxi Industry &amp; Trade Co., Ltd.</small></footer>
-<script src="collection.js?v=trade3"></script></body></html>
+<footer id="contact"><div><p class="eyebrow">Contact Bao Zhang</p><h2>Let’s talk drinkware.</h2><p>Send your preferred style, quantity and destination for a written quote.</p><a class="pill light" href="#studio">Preview your logo ↑</a></div><div><a href="mailto:bao@logozee.com">bao@logozee.com ↗</a><br><a href="https://wa.me/8618820182440">WhatsApp +86 188 2018 2440 ↗</a><br><a href="mailto:bao@logozee.com?subject=Sample%20request">Request a sample ↗</a></div><small>© 2026 Logozee · Yongkang Xinxi Industry &amp; Trade Co., Ltd.</small></footer>
+<script src="collection.js?v=trade4"></script></body></html>
