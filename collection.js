@@ -98,7 +98,7 @@ function packing(v){
 const cards=products.map(([name,category,info,variants],i)=>{
  const card=document.createElement('article');
  if(i===1)card.id='loop-bottle';
- card.innerHTML='<a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><dl class="buyer"></dl><details class="trade"><summary>Specifications &amp; packing</summary><div class="packing"></div></details><div class="actions"><button class="pill enquire">Get a quote</button><a class="pill try" href="#studio">Preview logo</a></div>';
+ card.innerHTML='<div class="product-image"><a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><a class="pill light try" href="#studio">Preview logo</a></div><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><dl class="buyer"></dl><details class="trade"><summary>Specifications &amp; packing</summary><div class="packing"></div></details><button class="pill enquire">Get a quote</button>';
  const find=s=>card.querySelector(s);
  let pick=0,colour='all';
  function display(){
@@ -155,6 +155,28 @@ for(const d of document.querySelectorAll('#grid details'))watch.observe(d);
  for(const btn of $('filters').children)btn.setAttribute('aria-pressed',String(btn===b))};
  $('filters').append(b);
 });
+const compactUses=matchMedia('(max-width:720px)');
+function layoutUses(){
+ document.querySelectorAll('.uses h3').forEach((heading,i)=>{
+  const description=heading.nextElementSibling;
+  const label=heading.textContent;
+  description.hidden=compactUses.matches;
+  if(!compactUses.matches){heading.textContent=label;return}
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.textContent=label;
+  description.id='use-description-'+i;
+  toggle.setAttribute('aria-controls',description.id);
+  toggle.setAttribute('aria-expanded','false');
+  toggle.onclick=()=>{
+   description.hidden=!description.hidden;
+   toggle.setAttribute('aria-expanded',String(!description.hidden));
+  };
+  heading.replaceChildren(toggle);
+ });
+}
+compactUses.addEventListener('change',layoutUses);
+layoutUses();
 document.querySelectorAll('[data-use]').forEach(link=>link.onclick=()=>{
  $('purpose').value=link.dataset.use;
  Array.from($('filters').children).find(b=>b.textContent===link.dataset.group).click();
@@ -167,16 +189,13 @@ function selectProduct(i,j=0,c='all'){
  $('model').value=i;setOptions($('variant'),variants.map(x=>x.size));$('variant').value=j;
  $('variant').disabled=variants.length===1;
  setOptions($('colour'),v.colours.map(title));$('colour').value=Math.max(0,v.colours.indexOf(c));
- $('spec').textContent=info;
- $('packing').innerHTML=packing(v);
- $('qty').min=i===2?100:1;
- $('minimum').textContent=i===2?'Minimum 100 pieces per design. Mix available colours.':'Minimum quantity confirmed with your quote.';
+ $('variant').parentElement.hidden=variants.length===1;
  changeColour();
 }
 function changeColour(){
  colour=v.colours[+$('colour').value];
  photo.src=path(v,colour);
- $('caption').textContent=products[$('model').value][0]+' · '+v.size+' · '+title(colour);
+ $('selectedStyle').textContent=$('caption').textContent=products[$('model').value][0]+' · '+v.size+' · '+title(colour);
  render();
 }
 function render(){
@@ -194,13 +213,7 @@ function render(){
  ctx.save();ctx.translate(v.x*side/100,y*side/100);
  if(vertical)ctx.rotate(-Math.PI/2);ctx.drawImage(art,-w/2,-h/2,w,h);ctx.restore();
 }
-function quote(e){
- if(!$('qty').reportValidity()){e.preventDefault();return}
- const desc=$('caption').textContent;
- const msg=['Hi Logozee, please quote for',desc+' ('+ref(v)+')',$('purpose').value?'Purpose: '+$('purpose').value:'','Inner liner: '+($('liner').value||'No preference'),'Outer shell: '+($('shell').value||'No preference'),'Please confirm material, unit and box dimensions, units per carton, gross weight and lead time.','Finish: '+$('method').selectedOptions[0].textContent+(st.method==='screen'?' '+st.ink:''),'Quantity: '+($('qty').value||'Please advise MOQ'),'Destination: '+($('city').value.trim()||'To be confirmed'),'Orientation: '+$('rot').selectedOptions[0].textContent].join('\n');
- e.currentTarget.href=e.currentTarget.id==='sendwa'?'https://wa.me/8618820182440?text='+encodeURIComponent(msg):'mailto:bao@logozee.com?subject='+encodeURIComponent('Quote request · '+desc)+'&body='+encodeURIComponent(msg);
-}
-$('sendwa').onclick=$('sendmail').onclick=quote;
+$('studioQuote').onclick=()=>openQuote(+$('model').value,+$('variant').value,colour,true);
 $('model').onchange=()=>selectProduct(+$('model').value);
 $('variant').onchange=()=>selectProduct(+$('model').value,+$('variant').value,colour);
 $('colour').onchange=changeColour;
@@ -235,7 +248,9 @@ function describe(item,c='all'){
  $('units').min=item?.i===2?100:1;
  $('limit').textContent=item?.i===2?'Minimum 100 units per design.':'Leave quantity blank to ask about minimums.';
 }
-function openQuote(i,j,c){
+let artwork='';
+function openQuote(i,j,c,studio=false){
+ artwork=studio?'Finish: '+$('method').selectedOptions[0].textContent+($('method').value==='screen'?' '+$('ink').value:'')+' · '+$('rot').selectedOptions[0].textContent:'';
  const item=quickItems.find(x=>x.i===i&&x.j===j);
  $('choose').hidden=!!item;
  $('which').selectedIndex=quickItems.indexOf(item)+1;
@@ -248,7 +263,8 @@ $('which').onchange=()=>describe(quickItems[$('which').selectedIndex-1]);
 $('dismiss').onclick=()=>$('request').close();
 function draft(e){
  if(!$('units').reportValidity()){e.preventDefault();return}
- const message=['Hello Logozee, please send a quote for:',selection,
+ const message=['Hello Logozee, please send a quote for:',selection,artwork,
+ $('liner').value&&'Inner liner: '+$('liner').value,$('shell').value&&'Outer shell: '+$('shell').value,
  $('units').value?'Quantity: '+$('units').value:'Please advise the minimum order.',
  $('where').value.trim()&&'Destination: '+$('where').value.trim(),
  $('purpose').value&&'Purpose: '+$('purpose').value,$('notes').value.trim(),
@@ -261,3 +277,31 @@ function draft(e){
  }else a.href=(a.id==='chat'?'https://wa.me/8618820182440?text=':'mailto:bao@logozee.com?subject='+encodeURIComponent('Quote request · '+selection)+'&body=')+encodeURIComponent(message);
 }
 $('copy').onclick=$('chat').onclick=$('email').onclick=draft;
+const contactToggle=$('contactToggle');
+function showHelp(open){
+ $('helpPanel').hidden=!open;
+ contactToggle.setAttribute('aria-expanded',String(open));
+ if(open)$('hideHelp').focus({preventScroll:true});
+}
+contactToggle.onclick=()=>showHelp($('helpPanel').hidden);
+$('hideHelp').onclick=()=>{showHelp(false);contactToggle.focus({preventScroll:true})};
+$('helpQuote').onclick=()=>{showHelp(false);contactToggle.focus({preventScroll:true});openQuote()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('helpPanel').hidden)$('hideHelp').click();
+});
+document.addEventListener('click',e=>{
+ if(!$('help').contains(e.target))showHelp(false);
+});
+function avoidControls(){
+ if(!$('helpPanel').hidden||$('request').open)return;
+ const help=$('help');
+ const y=innerHeight-parseFloat(getComputedStyle(help).bottom)-contactToggle.offsetHeight/2;
+ const x=help.offsetLeft+contactToggle.offsetWidth/2;
+ const blocked=[x,x+contactToggle.offsetWidth/2-4].some(px=>[-18,0,18].some(d=>document.elementsFromPoint(px,y+d).some(el=>
+   !help.contains(el)&&el.closest('button,summary,select,input,textarea,label,a:not(.photo),footer,h1,h2,h3,p,dl,.variants,.choices'))));
+ help.style.visibility=blocked?'hidden':'visible';
+}
+window.addEventListener('scroll',avoidControls,{passive:true});
+window.addEventListener('resize',avoidControls);
+$('request').addEventListener('close',avoidControls);
+avoidControls();

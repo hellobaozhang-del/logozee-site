@@ -32,7 +32,7 @@
     "addressRegion": "Zhejiang",
     "addressCountry": "CN"
    },
-   "description": "Trading and sourcing team in Yongkang, Zhejiang, China, working with partner factories. Supplies custom cups, bottles, tumblers and carafes to gift companies, cafés and brands.",
+   "description": "Custom corporate gift specialist based in Yongkang, Zhejiang, China, working with partner factories. Supplies custom cups, bottles, tumblers and carafes to gift companies, cafés and brands.",
    "areaServed": [
     "Malaysia",
     "Singapore",
@@ -138,12 +138,12 @@
 <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=7" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png?v=7">
-<link rel="stylesheet" href="collection.css?v=trade4">
+<link rel="stylesheet" href="collection.css?v=trade13">
 </head><body>
 <div class="bar">Custom drinkware for businesses &nbsp; · &nbsp; Free artwork proof within 24 hours</div>
 <header><a href="#" aria-label="Logozee home"><img width="141" height="33" src="img/logo.svg" alt="Logozee"></a>
 <nav><a href="#range">Collection</a><a href="#studio">Personalise</a><a href="#how">How it works</a><a href="#occasions">Business</a><a href="#faq">FAQ</a></nav>
-<button class="pill" id="quick">Get a quote ↗</button></header>
+<button class="pill" id="quick">Get a quote</button></header>
 <dialog id="request" aria-labelledby="request-title">
 <button id="dismiss" aria-label="Close enquiry">×</button>
 <h2 id="request-title">Request a quote</h2>
@@ -152,55 +152,59 @@
 <div class="pair"><label>Quantity<input id="units" type="number" inputmode="numeric" min="1" placeholder="Units"></label><label>Destination<input id="where" maxlength="90" placeholder="City, country"></label></div>
 <small id="limit"></small>
 <label>Requirements (optional)<textarea id="notes" rows="2" maxlength="450" placeholder="Steel grades, logo, packaging or delivery date"></textarea></label>
-<p class="hint">No logo needed. Choose an app to review your draft before sending.</p>
+<details class="edit"><summary>Materials &amp; purpose (optional)</summary><fieldset class="materials"><legend>Stainless steel preferences</legend>
+<div class="pair"><label>Inner liner<select id="liner"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label><label>Outer shell<select id="shell"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label></div>
+<small>Optional for every style. We’ll confirm the grade combination for your order.</small></fieldset>
+<label>Order purpose<select id="purpose"><option value="">Select if relevant</option><option>Cafés &amp; retail</option><option>Corporate gifts</option><option>Events &amp; promotions</option><option>Wholesale &amp; distribution</option></select></label>
+</details><p class="hint">Review your draft before sending. Attach any saved preview in your email or WhatsApp.</p>
 <div class="actions"><a class="pill" href="https://wa.me/8618820182440" id="chat" target="_blank" rel="noopener">WhatsApp ↗</a><a class="pill" id="email" href="mailto:bao@logozee.com">Email ↗</a></div>
 <button id="copy">Copy enquiry</button><small id="copied" role="status"></small>
 </dialog>
 <main>
 <div class="hero"><img fetchpriority="high" src="img/coast.webp" width="2022" height="778" alt="Teal, burgundy and champagne coffee cups on sunlit stone">
-<div><p class="eyebrow">Logozee &nbsp; / &nbsp; Custom drinkware</p>
-<h1>Your brand, <br>in good hands.</h1>
-<p>Personalised cups and bottles for cafés, corporate gifting and retail collections.</p>
-<a href="#range" class="pill light">Explore the collection &nbsp; ↓</a></div></div>
+<div><p class="eyebrow">Logozee for business</p>
+<h1>Custom cups<br>&amp; bottles.</h1>
+<p>Your logo on everyday drinkware for cafés, teams and events.</p>
+<a href="#range" class="pill light">Explore the collection</a></div></div>
 <section id="occasions">
 <p class="eyebrow">Business orders</p><h2>What are you sourcing for?</h2>
-<div class="steps">
-<div><h3>Cafés &amp; retail</h3><p>Match cup sizes to your menu. Compare individual boxes and carton quantities for shelf space and restocking.</p><a href="#range" data-use="Cafés &amp; retail" data-group="Cups">Browse café cups ↓</a></div>
-<div><h3>Corporate gifts</h3><p>Build a welcome kit around a branded bottle. Ask about individual names, gift boxes and a sample for approval.</p><a href="#range" data-use="Corporate gifts" data-group="Bottles">Explore bottles ↓</a></div>
-<div><h3>Events &amp; promotions</h3><p>Plan a giveaway around your event date. Share the headcount and venue so we can check packing and delivery.</p><a href="#range" data-use="Events &amp; promotions" data-group="All">Compare all styles ↓</a></div>
-<div><h3>Wholesale &amp; distribution</h3><p>Compare units per carton and shipping weights. Include your destination and order volume for a packing plan.</p><a href="#range" data-use="Wholesale &amp; distribution" data-group="All">Review packing details ↓</a></div>
+<div class="uses">
+<div><h3>Cafés &amp; retail</h3><p>Match cup sizes to your menu. Compare individual boxes and carton quantities for shelf space and restocking.</p><a href="#range" data-use="Cafés &amp; retail" data-group="Cups">Browse café cups</a></div>
+<div><h3>Corporate gifts</h3><p>Build a welcome kit around a branded bottle. Ask about individual names, gift boxes and a sample for approval.</p><a href="#range" data-use="Corporate gifts" data-group="Bottles">Explore bottles</a></div>
+<div><h3>Events &amp; promotions</h3><p>Plan a giveaway around your event date. Share the headcount and venue so we can check packing and delivery.</p><a href="#range" data-use="Events &amp; promotions" data-group="All">Compare all styles</a></div>
+<div><h3>Wholesale &amp; distribution</h3><p>Compare units per carton and shipping weights. Include your destination and order volume for a packing plan.</p><a href="#range" data-use="Wholesale &amp; distribution" data-group="All">Review packing details</a></div>
 </div></section>
 <section id="range"><div id="product"></div><p class="eyebrow">The collection</p>
-<div class="heading"><h2>Choose your style</h2><div id="filters" aria-label="Filter collection"></div></div>
+<div class="heading"><h2>Find your drinkware</h2><div id="filters" aria-label="Filter collection"></div></div>
 <div id="grid"></div>
 <p class="fine">Digital illustrations. We confirm colours, dimensions and print areas against a sample. Looking for a 500 ml flask gift set, a café cup or an 800 / 1,000 ml strap bottle? <a href="mailto:bao@logozee.com?subject=Additional%20drinkware%20options">Ask about other styles ↗</a></p>
 </section>
 <section id="studio"><a id="customize" style="position:absolute"></a><div class="preview"><canvas width="1254" height="1254" id="main" aria-label="Personalised drinkware preview"></canvas><p id="caption" aria-live="polite"></p></div>
-<div class="tools"><p class="eyebrow">Personalisation studio</p><h2>Make it yours</h2>
-<label>Product<select id="model"></select></label>
+<div class="tools"><p class="eyebrow">Personalisation studio</p><h2>Preview your logo</h2>
+<p class="intro">Upload your artwork to see it on the selected style.</p>
+<details class="edit"><summary><span id="selectedStyle"></span><u>Change</u></summary><label>Product<select id="model"></select></label>
 <div class="pair"><label>Size or style<select id="variant"></select></label><label>Colour<select id="colour"></select></label></div>
-<p id="spec"></p><details class="trade"><summary>Specifications &amp; packing</summary><div id="packing"></div></details>
+</details>
 <input type="file" hidden id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
-<div class="pair"><button id="upload">+ Upload logo</button><button id="reset">Use sample logo</button></div>
+<button id="upload">Upload your logo</button>
 <small id="status" role="status">Your artwork stays in this browser. PNG, JPG, WebP or SVG.</small>
-<label class="check"><input type="checkbox" id="rmwhite" checked> Remove white background</label>
+
+<details class="edit"><summary>Finish &amp; placement</summary><label class="check"><input type="checkbox" id="rmwhite" checked> Remove white background</label>
 <div class="pair"><label>Finish<select id="method"><option value="laser">Laser engraving</option><option value="screen">Screen print</option><option value="full">Full colour</option></select></label><label>Orientation<select id="rot"><option value="0">Horizontal</option><option value="90">Vertical</option></select></label></div>
 <label id="inkwrap" hidden>Ink colour <input type="color" id="ink" value="#ffffff"></label>
 <div class="pair"><label>Logo size<input type="range" id="size" min="20" max="100" value="70"></label><label>Vertical position<input type="range" id="pos" min="-100" max="100" value="0"></label></div>
-<fieldset class="materials"><legend>Stainless steel preferences</legend>
-<div class="pair"><label>Inner liner<select id="liner"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label><label>Outer shell<select id="shell"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label></div>
-<small>Optional for every style. We’ll confirm the grade combination for your order.</small></fieldset>
-<label>Order purpose<select id="purpose"><option value="">Select if relevant</option><option>Cafés &amp; retail</option><option>Corporate gifts</option><option>Events &amp; promotions</option><option>Wholesale &amp; distribution</option></select></label>
-<div class="pair"><label>Quantity<input id="qty" type="number" min="1" placeholder="Units" inputmode="numeric"></label><label>Destination<input id="city" placeholder="City, country" maxlength="90"></label></div>
-<p id="minimum"></p><button id="dl">Download preview ↓</button>
-<div class="pair"><a class="pill" id="sendmail" href="mailto:bao@logozee.com">Email enquiry ↗</a><a class="pill" id="sendwa" href="https://wa.me/8618820182440" target="_blank" rel="noopener">WhatsApp ↗</a></div>
-<small>Attach your downloaded preview to your message. We confirm the finish and placement before production.</small></div></section>
-<section id="how"><p class="eyebrow">Corporate orders</p><h2>From artwork to delivery</h2>
-<div class="steps"><div><b>01 &nbsp; Select a finish</b><p>Choose laser engraving for a silver mark, screen printing for a single ink colour or full colour for detailed artwork.</p></div>
-<div><b>02 &nbsp; Approve your sample</b><p>Review your digital proof and quote. Order a branded sample or a set of blank cups to compare colours.</p></div>
-<div><b>03 &nbsp; Confirm production</b><p>Check photos or video of the first finished piece before the full run. We arrange freight to your destination.</p></div></div></section>
-<section id="about"><p class="eyebrow">Yongkang, Zhejiang · China</p><h2>Meet Logozee</h2><p>We’re a drinkware sourcing team in Yongkang. Bao Zhang works directly with you and our partner factories on product selection, artwork, packaging and shipping.</p>
-<p>Planning a staff welcome kit, a café launch or a seasonal gift? Ask about individual names and custom gift boxes.</p></section>
+<button id="reset">Restore sample logo</button></details>
+<div class="pair"><button id="dl">Save preview</button><button id="studioQuote">Get a quote</button></div>
+</div></section>
+<section id="how" aria-labelledby="brand-title">
+<div id="about"><p class="eyebrow">About Logozee</p>
+<h2 id="brand-title">Your corporate gifting partner</h2>
+<p>Logozee specialises in custom corporate gifts, with a focus on branded drinkware. We help you choose the right product, refine your design and coordinate packaging and delivery.</p></div>
+<ol class="steps">
+<li><h3>Product selection</h3><p>Share your brief, quantity and deadline. We’ll recommend styles and materials, then confirm minimums and packing details in your quote.</p></li>
+<li><h3>Design &amp; sampling</h3><p>Review your logo’s size and placement on a digital proof. Request a physical sample to check the colour and finish.</p></li>
+<li><h3>Production &amp; delivery</h3><p>Approve the first piece by photo or video before full production. We then coordinate packing and shipping to your destination.</p></li>
+</ol></section>
   <section id="faq" class="alt">
     <div class="wrap">
       <p class="eyebrow">FAQ</p>
@@ -217,5 +221,15 @@
   </section>
 
 </main>
-<footer id="contact"><div><p class="eyebrow">Contact Bao Zhang</p><h2>Let’s talk drinkware.</h2><p>Send your preferred style, quantity and destination for a written quote.</p><a class="pill light" href="#studio">Preview your logo ↑</a></div><div><a href="mailto:bao@logozee.com">bao@logozee.com ↗</a><br><a href="https://wa.me/8618820182440">WhatsApp +86 188 2018 2440 ↗</a><br><a href="mailto:bao@logozee.com?subject=Sample%20request">Request a sample ↗</a></div><small>© 2026 Logozee · Yongkang Xinxi Industry &amp; Trade Co., Ltd.</small></footer>
-<script src="collection.js?v=trade4"></script></body></html>
+<footer id="contact"><div><p class="eyebrow">Contact Bao Zhang</p><h2>Let’s talk drinkware.</h2><p>Send your preferred style, quantity and destination for a written quote.</p><a class="pill light" href="#studio">Preview your logo ↑</a></div><div><a href="mailto:bao@logozee.com">bao@logozee.com ↗</a><br><a href="https://wa.me/8618820182440">WhatsApp +86 188 2018 2440 ↗</a><br><a href="mailto:bao@logozee.com?subject=Sample%20request">Request a sample ↗</a></div><small>© 2026 Logozee · Yongkang Xinxi Industry &amp; Trade Co., Ltd. · Yongkang, Zhejiang, China</small></footer>
+<div id="help">
+<div id="helpPanel" hidden role="region" aria-label="Contact Logozee">
+<button id="hideHelp" aria-label="Close contact options">×</button>
+<strong>Need help?</strong>
+<a href="https://wa.me/8618820182440" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+<a href="mailto:bao@logozee.com">Email Bao <span>↗</span></a>
+<button id="helpQuote">Get a quote <span>→</span></button>
+</div>
+<button id="contactToggle" aria-label="Contact Logozee" aria-expanded="false" aria-controls="helpPanel">Contact</button>
+</div>
+<script src="collection.js?v=trade13"></script></body></html>
