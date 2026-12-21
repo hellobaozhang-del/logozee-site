@@ -138,7 +138,7 @@
 <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=7" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png?v=7">
-<link rel="stylesheet" href="collection.css?v=trade16">
+<link rel="stylesheet" href="collection.css?v=trade17">
 </head><body>
 <div class="bar">Custom drinkware for businesses &nbsp; · &nbsp; Free artwork proof within 24 hours</div>
 <header><a href="#" aria-label="Logozee home"><img width="141" height="33" src="img/logo.svg" alt="Logozee"></a>
@@ -151,7 +151,7 @@
 <label id="choose">Product<select id="which"></select></label>
 <div class="pair"><label>Quantity<input id="units" type="number" inputmode="numeric" min="100" placeholder="100"></label><label>Destination<input id="where" maxlength="90" placeholder="City, country"></label></div>
 <small id="limit"></small>
-<label>Requirements (optional)<textarea id="notes" rows="2" maxlength="450" placeholder="Steel grades, logo, packaging or delivery date"></textarea></label>
+<label>Requirements (optional)<textarea id="notes" rows="2" maxlength="450" placeholder="Quantities by colour, logo, packaging or delivery date"></textarea></label>
 <details class="edit"><summary>Materials &amp; purpose (optional)</summary><fieldset class="materials"><legend>Stainless steel preferences</legend>
 <div class="pair"><label>Inner liner<select id="liner"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label><label>Outer shell<select id="shell"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label></div>
 <small>Optional for every style. We’ll confirm the grade combination for your order.</small></fieldset>
@@ -170,7 +170,7 @@
 <p class="eyebrow">Business orders</p><h2>What are you sourcing for?</h2>
 <div class="uses">
 <div><h3>Cafés &amp; retail</h3><p>Match cup sizes to your menu. Compare individual boxes and carton quantities for shelf space and restocking.</p><a href="#range" data-use="Cafés &amp; retail" data-group="Cups">Browse café cups</a></div>
-<div><h3>Corporate gifts</h3><p>Build a welcome kit around a branded bottle. Ask about individual names, gift boxes and a sample for approval.</p><a href="#range" data-use="Corporate gifts" data-group="Bottles">Explore bottles</a></div>
+<div><h3>Corporate gifts</h3><p>Build a welcome kit around a branded cup or bottle. Ask about individual names, gift boxes and a sample for approval.</p><a href="#range" data-use="Corporate gifts" data-group="All">Explore drinkware</a></div>
 <div><h3>Events &amp; promotions</h3><p>Plan a giveaway around your event date. Share the headcount and venue so we can check packing and delivery.</p><a href="#range" data-use="Events &amp; promotions" data-group="All">Compare all styles</a></div>
 <div><h3>Wholesale &amp; distribution</h3><p>Compare units per carton and shipping weights. Include your destination and order volume for a packing plan.</p><a href="#range" data-use="Wholesale &amp; distribution" data-group="All">Review packing details</a></div>
 </div></section>
@@ -186,6 +186,7 @@
 <details class="edit"><summary><span id="selectedStyle"></span><u>Change</u></summary><label>Product<select id="model"></select></label>
 <div class="pair"><label>Size or style<select id="variant"></select></label><label>Colour<select id="colour"></select></label></div>
 </details>
+<small id="previewNote" hidden></small>
 <input type="file" hidden id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
 <button id="upload">Upload your logo</button>
 <small id="status" role="status">Your artwork stays in this browser. PNG, JPG, WebP or SVG.</small>
@@ -233,4 +234,4 @@
 </div>
 <button id="contactToggle" aria-label="Contact Logozee" aria-expanded="false" aria-controls="helpPanel">Contact</button>
 </div>
-<script src="collection.js?v=trade16"></script></body></html>
+<script src="collection.js?v=trade17"></script></body></html>

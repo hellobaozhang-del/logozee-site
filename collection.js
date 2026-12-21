@@ -66,6 +66,8 @@ const packs={
  P05:[null,'13.1']
 };
 const ref=v=>v.id==='p04'?(v.size==='380 ml'?'P05':'P04'):'LZ-'+v.id.toUpperCase();
+const styleHash=v=>'#'+ref(v).toLowerCase()+'-'+v.size.replace(/\D/g,'');
+const bodyNote=v=>ref(v)==='P05'?'The 380 ml option is illustrated with the 510 ml cup.':'';
 function buyerSummary(v){
  const rows=[['Capacity',v.size],['Stainless steel','201 / 304 / 316 on request'],['MOQ','100 pcs']];
  return rows.concat([['Branding','Laser engraving, screen or full-colour print']])
@@ -96,14 +98,20 @@ function packing(v){
  const alt=id==='P05'?'<aside><strong>Separate 380 ml option</strong><p>Ask for the 15.5 × 8.6 cm model. Example only: 304 liner and 201 shell. Other grades on request. Approx. 210 g each. Individual box 9.1 × 15.8 cm. Black, blue, white or pink.</p><p>50 per carton · 47.5 × 47.5 × 33.5 cm · approx. 13.1 kg gross. This option is not pictured.</p><a href="mailto:bao@logozee.com?subject=380%20ml%20alternative%20-%2015.5%20x%208.6%20cm">Enquire about this option ↗</a></aside>':'';
  return '<dl>'+rows.join('')+'</dl><p>'+note+'</p>'+alt;
 }
+const styleLinks=new Map();
+const updateCard=[];
 const cards=products.map(([name,category,info,variants],i)=>{
  const card=document.createElement('article');
  if(i===1)card.id='loop-bottle';
  card.innerHTML='<div class="product-image"><a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><a class="pill light try" href="#studio">Preview logo</a></div><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><dl class="buyer"></dl><div class="card-actions"><details class="trade"><summary>Specifications &amp; packing</summary><div class="packing"></div></details><button class="pill enquire">Get a quote</button></div>';
  const find=s=>card.querySelector(s);
  let pick=0,colour='all';
+ const previewNote=document.createElement('small');
+ find('.variants').append(previewNote);
  function display(){
    const v=variants[pick];
+   previewNote.hidden=!bodyNote(v);
+   previewNote.textContent=previewNote.hidden?'':'510 ml shown';
    if(variants.length===1)find('.variants span').textContent=colour==='all'?v.colours.length+' colours shown':title(colour);
    find('.buyer').innerHTML=buyerSummary(v);
    find('.packing').innerHTML=packing(v);
@@ -117,15 +125,37 @@ const cards=products.map(([name,category,info,variants],i)=>{
      b.setAttribute('aria-pressed',String(colour===c));
      if(c==='all')b.textContent='All';
      else b.innerHTML='<img loading="lazy" alt="" src="'+path(v,c)+'">';
-     b.onclick=()=>{colour=c;display();find('.choices [aria-pressed=true]').focus({preventScroll:true})};
+     b.onclick=()=>{
+       colour=c;display();selectProduct(i,pick,colour);
+       find('.choices [aria-pressed=true]').focus({preventScroll:true});
+     };
      find('.choices').append(b);
    });
    find('.variants').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===pick)));
  }
+ updateCard[i]=(j,c)=>{
+   if(pick===j&&colour===c)return;
+   pick=j;colour=c;display();
+   if(card.classList.contains('linked'))history.replaceState(null,'',styleHash(variants[j]));
+ };
  variants.forEach((v,j)=>{
    const b=document.createElement(variants.length>1?'button':'span');b.textContent=v.size;
-   b.onclick=()=>{pick=j;if(!v.colours.includes(colour))colour='all';display()};
-   find('.variants').append(b);
+   b.onclick=()=>{
+     pick=j;
+     if(!v.colours.includes(colour))colour='all';
+     display();
+     selectProduct(i,pick,colour);
+     if(card.classList.contains('linked'))history.replaceState(null,'',styleHash(v));
+   };
+   find('.variants').insertBefore(b,previewNote);
+   styleLinks.set(styleHash(v),()=>{
+     if(card.hidden)$('filters').firstElementChild.click();
+     if(pick!==j)colour='all';
+     pick=j;detail.open=false;display();
+     selectProduct(i,j,colour);
+     card.classList.add('linked');
+     card.scrollIntoView({block:'start'});
+   });
  });
  const detail=find('details');
  detail.name='collection-specs';
@@ -189,14 +219,22 @@ function selectProduct(i,j=0,c='all'){
  const [name,,info,variants]=products[i];v=variants[j];
  $('model').value=i;setOptions($('variant'),variants.map(x=>x.size));$('variant').value=j;
  $('variant').disabled=variants.length===1;
- setOptions($('colour'),v.colours.map(title));$('colour').value=Math.max(0,v.colours.indexOf(c));
+ // Index 0 is a sample only. Even the first swatch must be an explicit choice.
+ setOptions($('colour'),['Undecided',...v.colours.map(title)]);
+ $('colour').value=v.colours.indexOf(c)+1;
  $('variant').parentElement.hidden=variants.length===1;
  changeColour();
 }
 function changeColour(){
- colour=v.colours[+$('colour').value];
- photo.src=path(v,colour);
- $('selectedStyle').textContent=$('caption').textContent=products[$('model').value][0]+' · '+v.size+' · '+title(colour);
+ colour=v.colours[+$('colour').value-1]??'all';
+ const shown=colour==='all'?v.colours[0]:colour;
+ photo.src=path(v,shown);
+ const label=colour==='all'?title(shown)+' preview':title(colour);
+ $('selectedStyle').textContent=products[$('model').value][0]+' · '+v.size+' · '+label;
+ $('caption').textContent=$('selectedStyle').textContent+(bodyNote(v)?' · 510 ml shown':'');
+ $('previewNote').textContent=bodyNote(v);
+ $('previewNote').hidden=!bodyNote(v);
+ updateCard[+$('model').value]?.(+$('variant').value,colour);
  render();
 }
 function render(){
@@ -235,10 +273,20 @@ $('dl').onclick=()=>{
  const out=document.createElement('canvas');out.width=out.height=1254;
  const ctx=out.getContext('2d');ctx.drawImage($('main'),0,0);
  ctx.font='22px Arial';ctx.fillStyle='#555';ctx.fillText('Logozee · Digital preview · '+$('caption').textContent,30,1220);
- const a=document.createElement('a');a.download='Logozee-'+v.id+'-'+colour+'.png';a.href=out.toDataURL();a.click();
+ const a=document.createElement('a');a.download='Logozee-'+styleHash(v).slice(1)+'-'+(colour==='all'?'preview':colour)+'.png';a.href=out.toDataURL();a.click();
 };
 photo.onload=render;sample.onload=()=>{if(!rawImg){rawImg=sample;refresh()}};sample.src='img/logo.svg';
 selectProduct(0);
+function followStyleLink(){
+ for(const card of cards)card.classList.remove('linked');
+ if(location.hash==='#loop-bottle'&&cards[1].hidden){
+   $('filters').firstElementChild.click();
+   cards[1].scrollIntoView({block:'start'});
+ }
+ styleLinks.get(location.hash.toLowerCase())?.();
+}
+window.addEventListener('hashchange',followStyleLink);
+followStyleLink();
 
 const quickItems=products.flatMap(([name,,,variants],i)=>variants.map((variant,j)=>({i,j,variant,name:name+' · '+variant.size})));
 setOptions($('which'),['Help me choose',...quickItems.map(x=>x.name)]);
@@ -247,7 +295,7 @@ function describe(item,c='all'){
  selection=item?item.name+' · '+(c==='all'?'Colour undecided':title(c))+' · '+ref(item.variant):'Drinkware recommendations';
  $('item').textContent=selection;
  $('units').min=100;
- $('limit').textContent='Minimum 100 pcs with or without a custom logo. You can mix stock colours.';
+ $('limit').textContent='100 pcs per style, with or without a logo. For mixed stock colours, list quantities by colour below.';
 }
 let artwork='';
 function openQuote(i,j,c,studio=false){

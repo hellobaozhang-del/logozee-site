@@ -215,6 +215,9 @@ header img{width:126px}
 .edit[open]{padding-bottom:16px}
 .edit summary:has(u):after{display:none}
 .edit u{text-underline-offset:4px}
+#previewNote{display:block;margin:-4px 0 14px;line-height:1.45}
+#grid article.linked .photo{outline:2px solid var(--ink);outline-offset:3px}
+#grid article{scroll-margin-top:10px}
 #upload{width:100%;min-height:50px}
 #status{text-align:center;font-size:13px}
 #studioQuote{background:var(--ink);color:white}
