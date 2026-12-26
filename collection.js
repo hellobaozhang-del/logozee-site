@@ -69,7 +69,7 @@ const ref=v=>v.id==='p04'?(v.size==='380 ml'?'P05':'P04'):'LZ-'+v.id.toUpperCase
 const styleHash=v=>'#'+ref(v).toLowerCase()+'-'+v.size.replace(/\D/g,'');
 const bodyNote=v=>ref(v)==='P05'?'The 380 ml option is illustrated with the 510 ml cup.':'';
 function buyerSummary(v){
- const rows=[['Capacity',v.size],['Stainless steel','201 / 304 / 316 on request'],['MOQ','100 pcs']];
+ const rows=[['Reference',ref(v)],['Capacity',v.size],['Stainless steel','201 / 304 / 316 on request'],['MOQ','100 pcs']];
  return rows.concat([['Branding','Laser engraving, screen or full-colour print']])
    .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
 }
@@ -149,7 +149,7 @@ const cards=products.map(([name,category,info,variants],i)=>{
    };
    find('.variants').insertBefore(b,previewNote);
    styleLinks.set(styleHash(v),()=>{
-     if(card.hidden)$('filters').firstElementChild.click();
+     if(card.hidden){$('collectionSearch').value='';$('filters').firstElementChild.click();}
      if(pick!==j)colour='all';
      pick=j;detail.open=false;display();
      selectProduct(i,j,colour);
@@ -180,12 +180,42 @@ const watch=new IntersectionObserver(entries=>{
  }
 });
 for(const d of document.querySelectorAll('#grid details'))watch.observe(d);
+const normalizeSearch=value=>value.toLowerCase().replace(/[^a-z0-9]+/g,'');
+const searchItems=products.map(([name,category,info,variants])=>({
+ terms:[name,category,...variants.flatMap(v=>[ref(v),v.size])].map(normalizeSearch),
+ detail:variants.map((v,j)=>({j,reference:normalizeSearch(ref(v)),size:normalizeSearch(v.size)}))
+}));
+let activeGroup='All';
+function refreshCollection(autoSelect=false){
+ const query=$('collectionSearch').value.trim();
+ const normalized=normalizeSearch(query),tokens=query.toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
+ let count=0;
+ cards.forEach((card,j)=>{
+  const entry=searchItems[j],groupMatch=activeGroup==='All'||products[j][1]===activeGroup;
+  const queryMatch=!normalized||entry.terms.some(term=>term.includes(normalized))||tokens.every(token=>entry.terms.some(term=>term.includes(token)));
+  card.hidden=!groupMatch||!queryMatch;
+  if(!card.hidden){
+   count++;
+   if(normalized&&autoSelect){
+    const exact=entry.detail.filter(v=>v.reference===normalized||v.size===normalized);
+    if(exact.length===1)updateCard[j](exact[0].j,'all');
+   }
+  }
+ });
+ $('clearSearch').hidden=!query;
+ $('collectionCount').textContent=count+' of '+products.length+' online styles';
+ $('noCollectionResults').hidden=count!==0;
+}
 ['All',...new Set(products.map(p=>p[1]))].forEach((group,i)=>{
  const b=document.createElement('button');b.textContent=group;b.setAttribute('aria-pressed',String(!i));
- b.onclick=()=>{cards.forEach((card,j)=>card.hidden=!!i&&products[j][1]!==group);
- for(const btn of $('filters').children)btn.setAttribute('aria-pressed',String(btn===b))};
+ b.onclick=()=>{activeGroup=group;
+ for(const btn of $('filters').children)btn.setAttribute('aria-pressed',String(btn===b));
+ refreshCollection()};
  $('filters').append(b);
 });
+$('collectionSearch').addEventListener('input',()=>refreshCollection(true));
+$('clearSearch').onclick=()=>{$('collectionSearch').value='';refreshCollection();$('collectionSearch').focus()};
+refreshCollection();
 const compactUses=matchMedia('(max-width:720px)');
 function layoutUses(){
  document.querySelectorAll('.uses h3').forEach((heading,i)=>{
@@ -210,6 +240,7 @@ compactUses.addEventListener('change',layoutUses);
 layoutUses();
 document.querySelectorAll('[data-use]').forEach(link=>link.onclick=()=>{
  $('purpose').value=link.dataset.use;
+ $('collectionSearch').value='';
  Array.from($('filters').children).find(b=>b.textContent===link.dataset.group).click();
 });
 const st={logo:null},photo=new Image(),sample=new Image();
@@ -290,7 +321,7 @@ followStyleLink();
 
 const quickItems=products.flatMap(([name,,,variants],i)=>variants.map((variant,j)=>({i,j,variant,name:name+' · '+variant.size})));
 setOptions($('which'),['Help me choose',...quickItems.map(x=>x.name)]);
-let selection='';
+let selection='',selectionMode=false;
 function describe(item,c='all'){
  selection=item?item.name+' · '+(c==='all'?'Colour undecided':title(c))+' · '+ref(item.variant):'Drinkware recommendations';
  $('item').textContent=selection;
@@ -299,6 +330,12 @@ function describe(item,c='all'){
 }
 let artwork='';
 function openQuote(i,j,c,studio=false){
+ selectionMode=false;
+ $('selectionBrief').hidden=true;
+ $('quoteExtras').hidden=false;
+ $('draftHint').textContent='Review your draft before sending. Attach any saved preview in your email or WhatsApp.';
+ $('notes').placeholder='Quantities by colour, logo, packaging or delivery date';
+ $('request-title').textContent='Request a quote';
  artwork=studio?'Finish: '+$('method').selectedOptions[0].textContent+($('method').value==='screen'?' '+$('ink').value:'')+' · '+$('rot').selectedOptions[0].textContent:'';
  const item=quickItems.find(x=>x.i===i&&x.j===j);
  $('choose').hidden=!!item;
@@ -308,22 +345,41 @@ function openQuote(i,j,c,studio=false){
  $('request').showModal();
 }
 $('quick').onclick=()=>openQuote();
+function openSelection(){
+ selectionMode=true;
+ artwork='';
+ selection='Extended drinkware catalogue';
+ $('request-title').textContent='Request extended catalogue';
+ $('item').textContent='Tell us what you are sourcing. We will use your brief to identify relevant styles.';
+ $('choose').hidden=true;
+ $('selectionBrief').hidden=false;
+ $('quoteExtras').hidden=true;
+ $('draftHint').textContent='Review your draft before sending.';
+ if($('collectionSearch').value.trim())$('selectionPreference').value=$('collectionSearch').value.trim().slice(0,120);
+ $('limit').textContent='Standard range: MOQ from 100 pcs per style. We confirm availability and specifications with you.';
+ $('notes').placeholder='Target price, logo, packaging, deadline or any specific requirements';
+ $('copied').textContent='';
+ $('request').showModal();
+}
+for(const id of ['requestSelection','requestMissingSelection','requestSelectionBottom'])$(id).onclick=openSelection;
 $('which').onchange=()=>describe(quickItems[$('which').selectedIndex-1]);
 $('dismiss').onclick=()=>$('request').close();
 function draft(e){
  if(!$('units').reportValidity()){e.preventDefault();return}
- const message=['Hello Logozee, please send a quote for:',selection,artwork,
- $('liner').value&&'Inner liner: '+$('liner').value,$('shell').value&&'Outer shell: '+$('shell').value,
+ const message=[selectionMode?'Hello Logozee, please send your extended drinkware catalogue.':'Hello Logozee, please send a quote for:',selectionMode?'':selection,artwork,
+ selectionMode&&$('selectionPreference').value.trim()&&'Preferred style/reference: '+$('selectionPreference').value.trim(),
+ selectionMode&&$('selectionContext').value&&'Buying context: '+$('selectionContext').value,
+ !selectionMode&&$('liner').value&&'Inner liner: '+$('liner').value,!selectionMode&&$('shell').value&&'Outer shell: '+$('shell').value,
  $('units').value?'Quantity: '+$('units').value:'Quantity: undecided (minimum 100 pcs)',
  $('where').value.trim()&&'Destination: '+$('where').value.trim(),
- $('purpose').value&&'Purpose: '+$('purpose').value,$('notes').value.trim(),
- 'Please include packing details and lead time.'].filter(Boolean).join('\n');
+ !selectionMode&&$('purpose').value&&'Purpose: '+$('purpose').value,$('notes').value.trim(),
+ selectionMode?'Please recommend relevant options and confirm availability.':'Please include packing details and lead time.'].filter(Boolean).join('\n');
  const a=e.currentTarget;
  if(a.id==='copy'){
    const fallback=()=>{$('copied').textContent=message};
    if(!navigator.clipboard)return fallback();
    navigator.clipboard.writeText(message).then(()=>{$('copied').textContent='Enquiry copied.'},fallback);
- }else a.href=(a.id==='chat'?'https://wa.me/8618820182440?text=':'mailto:bao@logozee.com?subject='+encodeURIComponent('Quote request · '+selection)+'&body=')+encodeURIComponent(message);
+ }else a.href=(a.id==='chat'?'https://wa.me/8618820182440?text=':'mailto:bao@logozee.com?subject='+encodeURIComponent(selectionMode?'Extended drinkware catalogue request':'Quote request · '+selection)+'&body=')+encodeURIComponent(message);
 }
 $('copy').onclick=$('chat').onclick=$('email').onclick=draft;
 const contactToggle=$('contactToggle');

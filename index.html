@@ -138,7 +138,7 @@
 <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=7" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png?v=7">
-<link rel="stylesheet" href="collection.css?v=trade17">
+<link rel="stylesheet" href="collection.css?v=discovery-preview1">
 <style>
 #range > .heading{margin-bottom:28px;row-gap:16px}
 #range > .heading > .fine{margin:0;flex-basis:100%;max-width:none}
@@ -155,14 +155,18 @@
 <h2 id="request-title">Request a quote</h2>
 <p id="item"></p>
 <label id="choose">Product<select id="which"></select></label>
+<div id="selectionBrief" hidden>
+<label>Product reference or preferred style (optional)<input id="selectionPreference" maxlength="120" placeholder="e.g. 550 ml loop bottle, EX-16 or coffee cups"></label>
+<label>Buying context<select id="selectionContext"><option value="">Select if relevant</option><option>Specific project or event</option><option>Regular product range / restocking</option><option>Exploring new options</option></select></label>
+</div>
 <div class="pair"><label>Quantity<input id="units" type="number" inputmode="numeric" min="100" placeholder="100"></label><label>Destination<input id="where" maxlength="90" placeholder="City, country"></label></div>
 <small id="limit"></small>
 <label>Requirements (optional)<textarea id="notes" rows="2" maxlength="450" placeholder="Quantities by colour, logo, packaging or delivery date"></textarea></label>
-<details class="edit"><summary>Materials &amp; purpose (optional)</summary><fieldset class="materials"><legend>Stainless steel preferences</legend>
+<details class="edit" id="quoteExtras"><summary>Materials &amp; purpose (optional)</summary><fieldset class="materials"><legend>Stainless steel preferences</legend>
 <div class="pair"><label>Inner liner<select id="liner"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label><label>Outer shell<select id="shell"><option value="">No preference</option><option>201</option><option>304</option><option>316</option></select></label></div>
 <small>Optional for every style. We’ll confirm the grade combination for your order.</small></fieldset>
 <label>Order purpose<select id="purpose"><option value="">Select if relevant</option><option>Cafés &amp; retail</option><option>Corporate gifts</option><option>Events &amp; promotions</option><option>Wholesale &amp; distribution</option></select></label>
-</details><p class="hint">Review your draft before sending. Attach any saved preview in your email or WhatsApp.</p>
+</details><p class="hint" id="draftHint">Review your draft before sending. Attach any saved preview in your email or WhatsApp.</p>
 <div class="actions"><a class="pill" href="https://wa.me/8618820182440" id="chat" target="_blank" rel="noopener">WhatsApp ↗</a><a class="pill" id="email" href="mailto:bao@logozee.com">Email ↗</a></div>
 <button id="copy">Copy enquiry</button><small id="copied" role="status"></small>
 </dialog>
@@ -183,9 +187,25 @@
 <section id="range"><div id="product"></div><p class="eyebrow">The collection</p>
 <div class="heading"><h2>Find your drinkware</h2>
 <p class="fine">All styles start at 100 pcs, with or without a custom logo. Mix and match stock colours.</p>
-<div id="filters" aria-label="Filter collection"></div></div>
+</div>
+<div class="catalogue-tools">
+  <div class="collection-search">
+    <label for="collectionSearch">Search by product, size or reference</label>
+    <div class="search-box"><input type="search" id="collectionSearch" placeholder="e.g. LZ-03-550 or 550 ml" autocomplete="off"><button id="clearSearch" type="button" hidden>Clear</button></div>
+  </div>
+  <div class="more-styles">
+    <div><strong>Looking for more styles?</strong><p>Tell us your product reference or project needs for a wider selection.</p></div>
+    <button id="requestSelection" class="pill" type="button">Request extended catalogue ↗</button>
+  </div>
+</div>
+<div class="browse-controls"><div id="filters" aria-label="Filter collection"></div><p id="collectionCount" role="status" aria-live="polite"></p></div>
+<div id="noCollectionResults" hidden>
+  <h3>No matching style in the online collection.</h3>
+  <p>We can review other references and sourcing needs. Share the code or description to help us find your preferred style.</p>
+  <button class="pill" id="requestMissingSelection">Ask about this style ↗</button>
+</div>
 <div id="grid"></div>
-<p class="fine">Digital illustrations. We confirm colours, dimensions and print areas against a sample. Looking for a 500 ml flask gift set? <a href="mailto:bao@logozee.com?subject=Additional%20drinkware%20options">Ask about other styles ↗</a></p>
+<p class="fine">Digital illustrations. We confirm colours, dimensions and print areas against a sample. <button type="button" id="requestSelectionBottom" class="inline-link">Request other styles or the extended catalogue ↗</button></p>
 </section>
 <section id="studio"><a id="customize" style="position:absolute"></a><div class="preview"><canvas width="1254" height="1254" id="main" aria-label="Personalised drinkware preview"></canvas><p id="caption" aria-live="polite"></p></div>
 <div class="tools"><p class="eyebrow">Personalisation studio</p><h2>Preview your logo</h2>
@@ -241,4 +261,4 @@
 </div>
 <button id="contactToggle" aria-label="Contact Logozee" aria-expanded="false" aria-controls="helpPanel">Contact</button>
 </div>
-<script src="collection.js?v=trade17"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76196d2448014394a1ba882d69f225b1"}'></script><!-- End Cloudflare Web Analytics --></body></html>
+<script src="collection.js?v=discovery-preview1"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76196d2448014394a1ba882d69f225b1"}'></script><!-- End Cloudflare Web Analytics --></body></html>
