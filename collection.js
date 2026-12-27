@@ -214,7 +214,7 @@ function refreshCollection(autoSelect=false){
   card.hidden=!match||(!normalized&&activeGroup!=='All');
   if(!card.hidden)referenceCount++;
  });
- $('shaker-references').hidden=referenceCount===0;
+ for(const group of document.querySelectorAll('.sourcing-references'))group.hidden=![...group.querySelectorAll('[data-sourcing]')].some(card=>!card.hidden);
  $('clearSearch').hidden=!query;
  $('collectionCount').textContent=count+' of '+products.length+' online styles'+(normalized&&referenceCount?' · '+referenceCount+' sourcing reference'+(referenceCount===1?'':'s'):'');
  $('noCollectionResults').hidden=count!==0||referenceCount!==0;
@@ -229,7 +229,7 @@ function refreshCollection(autoSelect=false){
 $('collectionSearch').addEventListener('input',()=>refreshCollection(true));
 $('clearSearch').onclick=()=>{$('collectionSearch').value='';refreshCollection();$('collectionSearch').focus()};
 refreshCollection();
-$('shakerJump').onclick=()=>{if($('shaker-references').hidden){$('collectionSearch').value='';$('filters').firstElementChild.click()}};
+for(const [jump,section] of [['shakerJump','shaker-references'],['moreRefsJump','more-sourcing-references']])$(jump).onclick=()=>{if($(section).hidden){$('collectionSearch').value='';$('filters').firstElementChild.click()}};
 const compactUses=matchMedia('(max-width:720px)');
 function layoutUses(){
  document.querySelectorAll('.uses h3').forEach((heading,i)=>{
