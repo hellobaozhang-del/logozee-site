@@ -152,7 +152,7 @@ const cards=products.map(([name,category,info,variants],i)=>{
    };
    find('.variants').insertBefore(b,previewNote);
    styleLinks.set(styleHash(v),()=>{
-     if(card.hidden){$('collectionSearch').value='';$('filters').firstElementChild.click();}
+     if(card.hidden){$('filters').firstElementChild.click();}
      if(pick!==j)colour='all';
      pick=j;detail.open=false;display();
      selectProduct(i,j,colour);
@@ -172,6 +172,32 @@ const cards=products.map(([name,category,info,variants],i)=>{
  find('.enquire').onclick=()=>{detail.open=false;openQuote(i,pick,colour)};
  display();$('grid').append(card);return card;
 });
+const unifiedRefs=[{"ref":"EX-13","slug":"ex-13","name":"Two-tone lid bottle","group":"Bottles","capacities":[500],"labels":["EX-13 - Two-tone lid bottle (500 ml catalogue reference)"],"group_preview":"img/sourcing/ex-13-illustration.jpg","colours":[],"source_photo":"img/sourcing/ex-13-source.png","caption":"Digital illustration based on original product photograph. Compare the original photo for colour and finish; final specifications confirmed by sample."},{"ref":"EX-14","slug":"ex-14","name":"Side-handle tumbler","group":"Tumblers","capacities":[1200],"labels":["EX-14 - Side-handle tumbler (1200 ml catalogue reference)"],"group_preview":"img/sourcing/ex-14-illustration.jpg","colours":[],"source_photo":"img/sourcing/ex-14-source.png","caption":"Digital illustration based on original product photograph. Compare the original photo for colour and finish; final specifications confirmed by sample."},{"ref":"PL-07","slug":"pl-07","name":"Everyday carry bottle","group":"Plastic bottles","capacities":[780],"labels":["PL-07 - Everyday carry bottle (780 ml catalogue reference)"],"group_preview":"img/sourcing/pl-07-illustration.jpg","colours":[],"source_photo":"img/sourcing/pl-07-source.png","caption":"Digital illustration based on original product photograph. Compare the original photo for colour and finish; final specifications confirmed by sample."},{"ref":"PL-28","slug":"pl-28","name":"Time-marker bottle","group":"Plastic bottles","capacities":[550,750],"labels":["PL-28 - Time-marker bottle (requested 550 ml catalogue option)","PL-28 - Time-marker bottle (requested 750 ml catalogue option)"],"group_preview":"img/sourcing/pl-28-illustration.jpg","colours":[],"source_photo":"img/sourcing/pl-28-source.png","caption":"Digital illustration based on original product photograph. Compare the original photo for colour and finish; final specifications confirmed by sample."},{"ref":"SH-01","slug":"sh-01","name":"Handled shaker bottle","group":"Shakers","capacities":[600],"labels":["SH-01 - Handled shaker (600 ml catalogue reference)"],"group_preview":"img/sourcing/sh-01-illustration.jpg","colours":[],"source_photo":"img/sourcing/sh-01-source.png","caption":"Digital illustration based on original product photograph. Final specifications and colour confirmed by sample."},{"ref":"SH-02","slug":"sh-02","name":"Flip-top shaker bottle","group":"Shakers","capacities":[],"labels":["SH-02 - Flip-top shaker (capacity to confirm)"],"group_preview":"img/sourcing/sh-02-illustration.jpg","colours":[],"source_photo":"img/sourcing/sh-02-source.png","caption":"Style illustration based on source photograph. Colours and details shown are not availability or specification confirmation."}];
+const template=$('unified-ref-template').content.cloneNode(true);
+$('grid').append(template);
+for(const data of unifiedRefs){
+ const card=$(data.slug), get=s=>card.querySelector(s);let colour='all',vi=0;
+ function draw(){
+  const picked=data.colours.find(c=>c.id===colour);
+  const source=data.group_preview;
+  const master=!!picked?.master_preview;
+  const image=get('.photo img');image.src=get('.photo').href=source;
+  image.alt='Reference illustration: '+data.name+'; appearance confirmed by actual sample';
+  get('.variants').replaceChildren();
+  if(data.capacities.length>1)data.capacities.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c+' ml';b.setAttribute('aria-pressed',String(vi===i));b.onclick=()=>{vi=i;draw()};get('.variants').append(b)});
+  else {let span=document.createElement('span');span.textContent=data.capacities.length?data.capacities[0]+' ml catalogue ref.':'Capacity to confirm';get('.variants').append(span)}
+  let note=document.createElement('small');note.textContent='Appearance reference';get('.variants').append(note);
+  get('.choices').hidden=true;
+  get('.buyer').innerHTML='<div><dt>Reference</dt><dd>'+data.ref+'</dd></div><div><dt>Capacity</dt><dd>'+(data.capacities.length?data.capacities[vi]+' ml catalogue reference':'To be confirmed')+'</dd></div><div><dt>Specifications</dt><dd>Confirm actual sample, materials and availability</dd></div>';
+  get('.packing').innerHTML='<p>'+data.caption+'</p><p>Actual minimum order, materials, branding, dimensions and packing are confirmed individually.</p><p><a href="'+data.source_photo+'" target="_blank" rel="noopener">Original photo reference ↗</a></p>';
+  get('.enquire').dataset.reference=data.labels[vi];
+ }
+ get('details').name='collection-specs';draw();
+ styleLinks.set('#'+data.slug,()=>{const group=[...$('filters').children].find(b=>b.textContent===data.group);(group||$('filters').firstElementChild).click();card.scrollIntoView({block:'start'})});
+}
+styleLinks.set('#shaker-references',()=>{[...$('filters').children].find(b=>b.textContent==='Shakers').click();$('range').scrollIntoView({block:'start'})});
+styleLinks.set('#more-sourcing-references',()=>{$('filters').firstElementChild.click();$('ex-13').scrollIntoView({block:'start'})});
+
 document.addEventListener('click',e=>{
  for(const d of document.querySelectorAll('#grid details[open]')){
    if(!d.contains(e.target))d.open=false;
@@ -185,51 +211,29 @@ const watch=new IntersectionObserver(entries=>{
 });
 for(const d of document.querySelectorAll('#grid details'))watch.observe(d);
 const normalizeSearch=value=>value.toLowerCase().replace(/[^a-z0-9]+/g,'');
-const searchItems=products.map(([name,category,info,variants])=>({
- terms:[name,category,...variants.flatMap(v=>[ref(v),v.size])].map(normalizeSearch),
- detail:variants.map((v,j)=>({j,reference:normalizeSearch(ref(v)),size:normalizeSearch(v.size)}))
-}));
 const sourcingCards=[...document.querySelectorAll('[data-sourcing]')];
 let activeGroup='All';
-function refreshCollection(autoSelect=false){
- const query=$('collectionSearch').value.trim();
- const normalized=normalizeSearch(query),tokens=query.toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
- let count=0;
+function refreshCollection(){
+ let standardCount=0,referenceCount=0;
  cards.forEach((card,j)=>{
-  const entry=searchItems[j],groupMatch=activeGroup==='All'||products[j][1]===activeGroup;
-  const queryMatch=!normalized||entry.terms.some(term=>term.includes(normalized))||tokens.every(token=>entry.terms.some(term=>term.includes(token)));
-  card.hidden=!groupMatch||!queryMatch;
-  if(!card.hidden){
-   count++;
-   if(normalized&&autoSelect){
-    const exact=entry.detail.filter(v=>v.reference===normalized||v.size===normalized);
-    if(exact.length===1)updateCard[j](exact[0].j,'all');
-   }
-  }
+  card.hidden=activeGroup!=='All'&&products[j][1]!==activeGroup;
+  if(!card.hidden)standardCount++;
  });
- let referenceCount=0;
  sourcingCards.forEach(card=>{
-  const terms=card.dataset.search.toLowerCase().split(/\s+/).map(normalizeSearch),phrase=normalizeSearch(card.dataset.search);
-  const match=!normalized||phrase.includes(normalized)||tokens.every(token=>terms.some(term=>term.includes(token)))||normalizeSearch(card.dataset.sourcing)===normalized;
-  card.hidden=!match||(!normalized&&activeGroup!=='All');
+  card.hidden=activeGroup!=='All'&&card.dataset.group!==activeGroup;
   if(!card.hidden)referenceCount++;
  });
- for(const group of document.querySelectorAll('.sourcing-references'))group.hidden=![...group.querySelectorAll('[data-sourcing]')].some(card=>!card.hidden);
- $('clearSearch').hidden=!query;
- $('collectionCount').textContent=count+' of '+products.length+' online styles'+(normalized&&referenceCount?' · '+referenceCount+' sourcing reference'+(referenceCount===1?'':'s'):'');
- $('noCollectionResults').hidden=count!==0||referenceCount!==0;
+ $('collectionCount').textContent=(standardCount+referenceCount)+' of '+(products.length+sourcingCards.length)+' styles shown';
 }
-['All',...new Set(products.map(p=>p[1]))].forEach((group,i)=>{
+['All',...new Set([...products.map(p=>p[1]),...unifiedRefs.map(r=>r.group)])].forEach((group,i)=>{
  const b=document.createElement('button');b.textContent=group;b.setAttribute('aria-pressed',String(!i));
  b.onclick=()=>{activeGroup=group;
  for(const btn of $('filters').children)btn.setAttribute('aria-pressed',String(btn===b));
  refreshCollection()};
  $('filters').append(b);
 });
-$('collectionSearch').addEventListener('input',()=>refreshCollection(true));
-$('clearSearch').onclick=()=>{$('collectionSearch').value='';refreshCollection();$('collectionSearch').focus()};
 refreshCollection();
-for(const [jump,section] of [['shakerJump','shaker-references'],['moreRefsJump','more-sourcing-references']])$(jump).onclick=()=>{if($(section).hidden){$('collectionSearch').value='';$('filters').firstElementChild.click()}};
+
 const compactUses=matchMedia('(max-width:720px)');
 function layoutUses(){
  document.querySelectorAll('.uses h3').forEach((heading,i)=>{
@@ -254,7 +258,7 @@ compactUses.addEventListener('change',layoutUses);
 layoutUses();
 document.querySelectorAll('[data-use]').forEach(link=>link.onclick=()=>{
  $('purpose').value=link.dataset.use;
- $('collectionSearch').value='';
+ 
  Array.from($('filters').children).find(b=>b.textContent===link.dataset.group).click();
 });
 const st={logo:null},photo=new Image(),sample=new Image();
@@ -332,6 +336,18 @@ function followStyleLink(){
 }
 window.addEventListener('hashchange',followStyleLink);
 followStyleLink();
+// Legacy search links safely resolve exact known catalogue references or fall back to All.
+function followLegacySearch(){
+ const query=new URLSearchParams(location.search).get('search');
+ if(!query||location.hash&&location.hash!=='#range')return;
+ const normalized=normalizeSearch(query);
+ const standard=products.flatMap(p=>p[3]).find(v=>normalizeSearch(ref(v))===normalized);
+ const sourcing=unifiedRefs.find(r=>normalizeSearch(r.ref)===normalized);
+ if(standard)styleLinks.get(styleHash(standard))?.();
+ else if(sourcing)styleLinks.get('#'+sourcing.slug)?.();
+ else {$('filters').firstElementChild.click();$('range').scrollIntoView({block:'start'})}
+}
+followLegacySearch();
 
 const quickItems=products.flatMap(([name,,,variants],i)=>variants.map((variant,j)=>({i,j,variant,name:name+' · '+variant.size})));
 setOptions($('which'),['Help me choose',...quickItems.map(x=>x.name)]);
@@ -369,7 +385,7 @@ function openQuote(i,j,c,studio=false){
 }
 $('quick').onclick=()=>openQuote();
 const lz01ReferenceLabel='LZ-01 - Tapered coffee cup (capacity to confirm)';
-const approvedReferenceLabels=new Set([lz01ReferenceLabel,...[...document.querySelectorAll('[data-reference]')].map(b=>b.dataset.reference)]);
+const approvedReferenceLabels=new Set([lz01ReferenceLabel,...unifiedRefs.flatMap(r=>r.labels)]);
 function openSelection(reference){
  const wasReference=referenceMode;
  referenceMode=typeof reference==='string'&&approvedReferenceLabels.has(reference);
@@ -383,7 +399,6 @@ function openSelection(reference){
  $('quoteExtras').hidden=true;
  $('draftHint').textContent='Review your draft before sending.';
  if(referenceMode)$('selectionPreference').value=reference;
- else if($('collectionSearch').value.trim())$('selectionPreference').value=$('collectionSearch').value.trim().slice(0,120);
  else if(wasReference)$('selectionPreference').value='';
  $('units').min=referenceMode?1:100;
  $('units').placeholder=referenceMode?'e.g. 300':'100';
@@ -392,8 +407,7 @@ function openSelection(reference){
  $('copied').textContent='';
  if(!$('request').open)$('request').showModal();
 }
-for(const id of ['requestSelection','requestMissingSelection','requestSelectionBottom'])$(id).onclick=openSelection;
-for(const b of document.querySelectorAll('[data-reference]'))b.onclick=()=>openSelection(b.dataset.reference);
+for(const b of document.querySelectorAll('[data-reference]'))b.onclick=()=>{openSelection(b.dataset.reference);const c=b.closest('[data-sourcing]')?.dataset.colourLabel;if(c&&c!=='All reference colours')$('selectionPreference').value+='; colour reference: '+c};
 $('which').onchange=()=>{const item=quickItems[$('which').selectedIndex-1];if(item?.variant.id==='01')openSelection(lz01ReferenceLabel);else describe(item)};
 $('dismiss').onclick=()=>$('request').close();
 const channelTag=(()=>{
