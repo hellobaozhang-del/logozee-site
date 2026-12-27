@@ -42,7 +42,7 @@ const $=id=>document.getElementById(id);
 const steel='Example only: 304 stainless steel liner and 201 outer shell. Both grades can be customised.';
 const variant=(id,size,colours,y,w,h,x=50)=>({id,size,colours:colours.split(' '),x,y,w,h});
 const products=[
- ['Tapered coffee cup','Cups',steel,[variant('01','500 ml','Teal Black Champagne White Burgundy',64,15,17)]],
+ ['Tapered coffee cup (reference)','Cups','Style reference only; the actual capacity, materials and packing are confirmed individually.',[variant('01','Capacity to confirm','Teal Black Champagne White Burgundy',64,15,17)]],
  ['Loop bottle','Bottles',steel,[variant('03-550','550 ml','Rose-gold Silver Bronze Blue Black',59,12,35),variant('03-420','420 ml','Rose-gold Silver Bronze Blue Black',60,13,29)]],
  ['Faceted coffee tumbler','Cups','Double-wall construction with a PP lid and silicone seal. Preview shows the 510 ml body.', ['510 ml','380 ml'].map(size=>variant('p04',size,'Olive Slate Cream Pink Black',58,12,27))],
  ['Carry tumbler','Tumblers','Folding handle.',[variant('02b','900 ml','Pink Charcoal Sage Orange Teal Lilac',47,13,13),variant('02a','600 ml','Sky Raspberry White',47,14,10)]],
@@ -57,7 +57,6 @@ const option=(name,i)=>new Option(name,i);
 const setOptions=(el,items)=>el.replaceChildren(...items.map(option));
 const title=c=>c.replace('-',' ');
 const packs={
- '01':['49 × 49 × 33','12.5','15.1 × 8.9','9.4 × 9.4 × 15.4','200'],
  '03-550':['72.5 × 36.5 × 27.5','15.2','25 × 6.9','7.3 × 7.15 × 25.8','250'],
  '03-420':[null,'12.9'],
  '04':['47.5 × 47.5 × 38','14.7','16.9 × 9.1 × 9.1','9.2 × 9.2 × 18','240'],
@@ -66,14 +65,16 @@ const packs={
  P05:[null,'13.1']
 };
 const ref=v=>v.id==='p04'?(v.size==='380 ml'?'P05':'P04'):'LZ-'+v.id.toUpperCase();
-const styleHash=v=>'#'+ref(v).toLowerCase()+'-'+v.size.replace(/\D/g,'');
-const bodyNote=v=>ref(v)==='P05'?'The 380 ml option is illustrated with the 510 ml cup.':'';
+const styleHash=v=>v.id==='01'?'#lz-01-reference':'#'+ref(v).toLowerCase()+'-'+v.size.replace(/\D/g,'');
+const bodyNote=v=>v.id==='01'?'Style illustration only. Capacity, dimensions, materials and packing are confirmed individually.':ref(v)==='P05'?'The 380 ml option is illustrated with the 510 ml cup.':'';
 function buyerSummary(v){
+ if(v.id==='01')return [['Reference','LZ-01'],['Capacity','To be confirmed'],['Specifications','Sourcing reference; confirm by sample']].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
  const rows=[['Reference',ref(v)],['Capacity',v.size],['Stainless steel','201 / 304 / 316 on request'],['MOQ','100 pcs']];
  return rows.concat([['Branding','Laser engraving, screen or full-colour print']])
    .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
 }
 function packing(v){
+ if(v.id==='01')return '<p>This digital appearance reference is not a confirmed specification. Tell us your intended capacity, material, quantity, logo and destination. We confirm the actual sample, minimum order, dimensions, unit weight, packing, and availability individually before quoting.</p>';
  const id=ref(v),pack=packs[v.id]||packs[id],rows=[];
  const row=(key,value)=>{if(value)rows.push('<div><dt>'+key+'</dt><dd>'+value+'</dd></div>')};
  row('Logozee reference',id);
@@ -103,6 +104,7 @@ const updateCard=[];
 const cards=products.map(([name,category,info,variants],i)=>{
  const card=document.createElement('article');
  if(i===1)card.id='loop-bottle';
+ if(i===0)card.id='lz-01-reference';
  card.innerHTML='<div class="product-image"><a class="photo" target="_blank" rel="noopener"><img loading="lazy" width="900" height="900"></a><a class="pill light try" href="#studio">Preview logo</a></div><h3>'+name+'</h3><div class="variants"></div><div class="choices"></div><dl class="buyer"></dl><div class="card-actions"><details class="trade"><summary>Specifications &amp; packing</summary><div class="packing"></div></details><button class="pill enquire">Get a quote</button></div>';
  const find=s=>card.querySelector(s);
  let pick=0,colour='all';
@@ -111,7 +113,8 @@ const cards=products.map(([name,category,info,variants],i)=>{
  function display(){
    const v=variants[pick];
    previewNote.hidden=!bodyNote(v);
-   previewNote.textContent=previewNote.hidden?'':'510 ml shown';
+   previewNote.textContent=previewNote.hidden?'':v.id==='01'?'Capacity to confirm':'510 ml shown';
+   find('.enquire').textContent=v.id==='01'?'Enquire about this style ↗':'Get a quote';
    if(variants.length===1)find('.variants span').textContent=colour==='all'?v.colours.length+' colours shown':title(colour);
    find('.buyer').innerHTML=buyerSummary(v);
    find('.packing').innerHTML=packing(v);
@@ -157,6 +160,7 @@ const cards=products.map(([name,category,info,variants],i)=>{
      card.scrollIntoView({block:'start'});
    });
  });
+ if(i===0)styleLinks.set('#lz-01-500',styleLinks.get('#lz-01-reference'));
  const detail=find('details');
  detail.name='collection-specs';
  detail.append(Object.assign(document.createElement('button'),{className:'collapse',textContent:'Close details ↑',onclick:()=>{
@@ -272,7 +276,7 @@ function changeColour(){
  photo.src=path(v,shown);
  const label=colour==='all'?title(shown)+' preview':title(colour);
  $('selectedStyle').textContent=products[$('model').value][0]+' · '+v.size+' · '+label;
- $('caption').textContent=$('selectedStyle').textContent+(bodyNote(v)?' · 510 ml shown':'');
+ $('caption').textContent=$('selectedStyle').textContent+(v.id==='01'?' · Style illustration only':bodyNote(v)?' · 510 ml shown':'');
  $('previewNote').textContent=bodyNote(v);
  $('previewNote').hidden=!bodyNote(v);
  updateCard[+$('model').value]?.(+$('variant').value,colour);
@@ -341,6 +345,13 @@ function describe(item,c='all'){
 }
 let artwork='';
 function openQuote(i,j,c,studio=false){
+ const chosen=quickItems.find(x=>x.i===i&&x.j===j);
+ if(chosen?.variant.id==='01'){
+  openSelection(lz01ReferenceLabel);
+  if(c&&c!=='all')$('selectionPreference').value=lz01ReferenceLabel+'; colour preference: '+title(c);
+  if(studio)artwork='Requested finish: '+$('method').selectedOptions[0].textContent+($('method').value==='screen'?' '+$('ink').value:'')+' · '+$('rot').selectedOptions[0].textContent;
+  return;
+ }
  if(referenceMode)$('selectionPreference').value='';
  selectionMode=false;referenceMode=false;
  $('selectionBrief').hidden=true;
@@ -357,7 +368,8 @@ function openQuote(i,j,c,studio=false){
  $('request').showModal();
 }
 $('quick').onclick=()=>openQuote();
-const approvedReferenceLabels=new Set([...document.querySelectorAll('[data-reference]')].map(b=>b.dataset.reference));
+const lz01ReferenceLabel='LZ-01 - Tapered coffee cup (capacity to confirm)';
+const approvedReferenceLabels=new Set([lz01ReferenceLabel,...[...document.querySelectorAll('[data-reference]')].map(b=>b.dataset.reference)]);
 function openSelection(reference){
  const wasReference=referenceMode;
  referenceMode=typeof reference==='string'&&approvedReferenceLabels.has(reference);
@@ -378,11 +390,11 @@ function openSelection(reference){
  $('limit').textContent=referenceMode?'Enter your estimated quantity. Minimum order, exact specifications and availability are confirmed individually.':'Standard range: MOQ from 100 pcs per style. We confirm availability and specifications with you.';
  $('notes').placeholder='Target price, logo, packaging, deadline or any specific requirements';
  $('copied').textContent='';
- $('request').showModal();
+ if(!$('request').open)$('request').showModal();
 }
 for(const id of ['requestSelection','requestMissingSelection','requestSelectionBottom'])$(id).onclick=openSelection;
 for(const b of document.querySelectorAll('[data-reference]'))b.onclick=()=>openSelection(b.dataset.reference);
-$('which').onchange=()=>describe(quickItems[$('which').selectedIndex-1]);
+$('which').onchange=()=>{const item=quickItems[$('which').selectedIndex-1];if(item?.variant.id==='01')openSelection(lz01ReferenceLabel);else describe(item)};
 $('dismiss').onclick=()=>$('request').close();
 const channelTag=(()=>{
   const source=new URLSearchParams(location.search).get('utm_source');
