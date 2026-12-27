@@ -292,3 +292,11 @@ header img{width:126px}
 .inline-link{text-decoration:underline;text-underline-offset:4px;font:inherit;text-align:left}
 @media(max-width:960px){.catalogue-tools{grid-template-columns:1fr;gap:10px}.collection-search{padding-block:0}}
 @media(max-width:720px){.search-box input{font-size:16px}.more-styles{padding:14px;gap:12px;flex-direction:column;align-items:stretch}.more-styles button{max-width:none;width:100%;font-size:14px}.browse-controls{row-gap:8px}#noCollectionResults{padding:20px}#noCollectionResults h3{font-size:20px}}
+
+/* Compact crawlable range guide – internal review candidate */
+.range-guide{margin:24px 0 0;border-bottom:1px solid var(--line);padding:16px 0;font-size:14px}
+.range-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}
+.range-guide-grid p{margin:0;line-height:1.6}
+.range-guide p{line-height:1.6;overflow-wrap:anywhere}
+.range-guide a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){.range-guide-grid{grid-template-columns:1fr;gap:12px}}
