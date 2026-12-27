@@ -185,6 +185,7 @@ const searchItems=products.map(([name,category,info,variants])=>({
  terms:[name,category,...variants.flatMap(v=>[ref(v),v.size])].map(normalizeSearch),
  detail:variants.map((v,j)=>({j,reference:normalizeSearch(ref(v)),size:normalizeSearch(v.size)}))
 }));
+const sourcingCards=[...document.querySelectorAll('[data-sourcing]')];
 let activeGroup='All';
 function refreshCollection(autoSelect=false){
  const query=$('collectionSearch').value.trim();
@@ -202,9 +203,17 @@ function refreshCollection(autoSelect=false){
    }
   }
  });
+ let referenceCount=0;
+ sourcingCards.forEach(card=>{
+  const terms=card.dataset.search.toLowerCase().split(/\s+/).map(normalizeSearch),phrase=normalizeSearch(card.dataset.search);
+  const match=!normalized||phrase.includes(normalized)||tokens.every(token=>terms.some(term=>term.includes(token)))||normalizeSearch(card.dataset.sourcing)===normalized;
+  card.hidden=!match||(!normalized&&activeGroup!=='All');
+  if(!card.hidden)referenceCount++;
+ });
+ $('shaker-references').hidden=referenceCount===0;
  $('clearSearch').hidden=!query;
- $('collectionCount').textContent=count+' of '+products.length+' online styles';
- $('noCollectionResults').hidden=count!==0;
+ $('collectionCount').textContent=count+' of '+products.length+' online styles'+(normalized&&referenceCount?' · '+referenceCount+' sourcing reference'+(referenceCount===1?'':'s'):'');
+ $('noCollectionResults').hidden=count!==0||referenceCount!==0;
 }
 ['All',...new Set(products.map(p=>p[1]))].forEach((group,i)=>{
  const b=document.createElement('button');b.textContent=group;b.setAttribute('aria-pressed',String(!i));
@@ -216,6 +225,7 @@ function refreshCollection(autoSelect=false){
 $('collectionSearch').addEventListener('input',()=>refreshCollection(true));
 $('clearSearch').onclick=()=>{$('collectionSearch').value='';refreshCollection();$('collectionSearch').focus()};
 refreshCollection();
+$('shakerJump').onclick=()=>{if($('shaker-references').hidden){$('collectionSearch').value='';$('filters').firstElementChild.click()}};
 const compactUses=matchMedia('(max-width:720px)');
 function layoutUses(){
  document.querySelectorAll('.uses h3').forEach((heading,i)=>{
@@ -321,16 +331,18 @@ followStyleLink();
 
 const quickItems=products.flatMap(([name,,,variants],i)=>variants.map((variant,j)=>({i,j,variant,name:name+' · '+variant.size})));
 setOptions($('which'),['Help me choose',...quickItems.map(x=>x.name)]);
-let selection='',selectionMode=false;
+let selection='',selectionMode=false,referenceMode=false;
 function describe(item,c='all'){
  selection=item?item.name+' · '+(c==='all'?'Colour undecided':title(c))+' · '+ref(item.variant):'Drinkware recommendations';
  $('item').textContent=selection;
  $('units').min=100;
+ $('units').placeholder='100';
  $('limit').textContent='100 pcs per style, with or without a logo. For mixed stock colours, list quantities by colour below.';
 }
 let artwork='';
 function openQuote(i,j,c,studio=false){
- selectionMode=false;
+ if(referenceMode)$('selectionPreference').value='';
+ selectionMode=false;referenceMode=false;
  $('selectionBrief').hidden=true;
  $('quoteExtras').hidden=false;
  $('draftHint').textContent='Review your draft before sending. Attach any saved preview in your email or WhatsApp.';
@@ -345,7 +357,10 @@ function openQuote(i,j,c,studio=false){
  $('request').showModal();
 }
 $('quick').onclick=()=>openQuote();
-function openSelection(){
+const approvedReferenceLabels=new Set([...document.querySelectorAll('[data-reference]')].map(b=>b.dataset.reference));
+function openSelection(reference){
+ const wasReference=referenceMode;
+ referenceMode=typeof reference==='string'&&approvedReferenceLabels.has(reference);
  selectionMode=true;
  artwork='';
  selection='Extended drinkware catalogue';
@@ -355,13 +370,18 @@ function openSelection(){
  $('selectionBrief').hidden=false;
  $('quoteExtras').hidden=true;
  $('draftHint').textContent='Review your draft before sending.';
- if($('collectionSearch').value.trim())$('selectionPreference').value=$('collectionSearch').value.trim().slice(0,120);
- $('limit').textContent='Standard range: MOQ from 100 pcs per style. We confirm availability and specifications with you.';
+ if(referenceMode)$('selectionPreference').value=reference;
+ else if($('collectionSearch').value.trim())$('selectionPreference').value=$('collectionSearch').value.trim().slice(0,120);
+ else if(wasReference)$('selectionPreference').value='';
+ $('units').min=referenceMode?1:100;
+ $('units').placeholder=referenceMode?'e.g. 300':'100';
+ $('limit').textContent=referenceMode?'Enter your estimated quantity. Minimum order, exact specifications and availability are confirmed individually.':'Standard range: MOQ from 100 pcs per style. We confirm availability and specifications with you.';
  $('notes').placeholder='Target price, logo, packaging, deadline or any specific requirements';
  $('copied').textContent='';
  $('request').showModal();
 }
 for(const id of ['requestSelection','requestMissingSelection','requestSelectionBottom'])$(id).onclick=openSelection;
+for(const b of document.querySelectorAll('[data-reference]'))b.onclick=()=>openSelection(b.dataset.reference);
 $('which').onchange=()=>describe(quickItems[$('which').selectedIndex-1]);
 $('dismiss').onclick=()=>$('request').close();
 const channelTag=(()=>{
@@ -376,7 +396,7 @@ function draft(e){
  selectionMode&&$('selectionPreference').value.trim()&&'Preferred style/reference: '+$('selectionPreference').value.trim(),
  selectionMode&&$('selectionContext').value&&'Buying context: '+$('selectionContext').value,
  !selectionMode&&$('liner').value&&'Inner liner: '+$('liner').value,!selectionMode&&$('shell').value&&'Outer shell: '+$('shell').value,
- $('units').value?'Quantity: '+$('units').value:'Quantity: undecided (minimum 100 pcs)',
+ $('units').value?'Quantity: '+$('units').value:(referenceMode?'Quantity: undecided':'Quantity: undecided (minimum 100 pcs)'),
  $('where').value.trim()&&'Destination: '+$('where').value.trim(),
  !selectionMode&&$('purpose').value&&'Purpose: '+$('purpose').value,$('notes').value.trim(),
  selectionMode?'Please recommend relevant options and confirm availability.':'Please include packing details and lead time.',

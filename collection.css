@@ -300,3 +300,16 @@ header img{width:126px}
 .range-guide p{line-height:1.6;overflow-wrap:anywhere}
 .range-guide a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:720px){.range-guide-grid{grid-template-columns:1fr;gap:12px}}
+
+/* Additional sourcing references: separate from the standard collection */
+.sourcing-references{border-top:1px solid var(--line);padding-top:28px;margin:44px 0 24px;scroll-margin:70px}
+.sourcing-heading h3{font-size:clamp(25px,2.9vw,42px);font-weight:500;line-height:1.2;margin:5px 0 10px}
+.sourcing-heading>p:last-child{color:#555;max-width:64ch;line-height:1.55}
+.sourcing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 2vw;max-width:960px;margin-top:20px}
+.sourcing-card{display:flex;flex-direction:column;align-items:start;min-width:0;scroll-margin:70px}
+.sourcing-card figure{margin:0;width:100%}.sourcing-card figure>img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#e9e9e9}
+.sourcing-card figcaption,.sourcing-card p{color:#555;font-size:14px;line-height:1.45;margin:10px 0}
+.sourcing-card h4{font-size:clamp(21px,2vw,29px);font-weight:500;margin:10px 0 0}.sourcing-card .sourcing-meta{margin:6px 0;color:#333}
+.sourcing-card .sourcing-source{width:100%;margin-top:auto}.sourcing-source img{width:auto;max-width:100%;max-height:220px;height:auto;margin:0 auto}.sourcing-card .pill{width:100%;min-height:44px;margin-top:12px}
+.more-styles a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){.sourcing-references{margin-top:28px}.sourcing-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
