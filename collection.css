@@ -313,3 +313,23 @@ header img{width:126px}
 .sourcing-card .sourcing-source{width:100%;margin-top:auto}.sourcing-source img{width:auto;max-width:100%;max-height:220px;height:auto;margin:0 auto}.sourcing-card .pill{width:100%;min-height:44px;margin-top:12px}
 .more-styles a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:720px){.sourcing-references{margin-top:28px}.sourcing-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+/* Clean collection hierarchy. */
+#range > .heading{margin-bottom:28px;row-gap:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px}
+#range > .heading > .fine{grid-column:1/-1;margin:0;max-width:none}
+#range > .heading #filters{justify-content:flex-end;max-width:100%;min-width:0;flex-wrap:wrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.collection-links{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:1100px){#range > .heading{grid-template-columns:1fr;gap:12px}#range > .heading > .fine{grid-row:2}#range > .heading #filters{grid-row:3;justify-content:flex-start}}
+
+@media(min-width:721px){@supports(grid-template-rows:subgrid){#grid>article>.product-image{grid-row:1}#grid>article>h3{grid-row:2}#grid>article>.variants{grid-row:3}#grid>article>.choices{grid-row:4}#grid>article>.buyer{grid-row:5}#grid>article>.card-actions{grid-row:6}}}
+
+
+/* Buyer-facing cards: one shared rhythm, including styles without colour photos. */
+#grid .variants{min-height:40px;margin-bottom:8px}
+#grid .buyer{margin-top:8px;margin-bottom:18px}
+#grid .card-actions{padding-top:4px}
+#grid .card-actions:has(>details[hidden]){padding-top:20px}
+#grid .choices[hidden]{display:none}
+
+@media(min-width:721px){@supports(grid-template-rows:subgrid){#grid .card-actions{align-self:stretch;display:flex;flex-direction:column}#grid .card-actions>.enquire{margin-top:auto}}}
