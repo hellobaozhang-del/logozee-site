@@ -42,7 +42,7 @@ const $=id=>document.getElementById(id);
 const steel='Example only: 304 stainless steel liner and 201 outer shell. Both grades can be customised.';
 const variant=(id,size,colours,y,w,h,x=50)=>({id,size,colours:colours.split(' '),x,y,w,h});
 const products=[
- ['Tapered coffee cup (reference)','Cups','Style reference only; the actual capacity, materials and packing are confirmed individually.',[variant('01','Capacity to confirm','Teal Black Champagne White Burgundy',64,15,17)]],
+ ['Tapered coffee cup','Cups','Tapered shape with a compact profile.',[variant('01','500 ml','Teal Black Champagne White Burgundy',64,15,17)]],
  ['Loop bottle','Bottles',steel,[variant('03-550','550 ml','Rose-gold Silver Bronze Blue Black',59,12,35),variant('03-420','420 ml','Rose-gold Silver Bronze Blue Black',60,13,29)]],
  ['Faceted coffee tumbler','Cups','Double-wall construction with a PP lid and silicone seal. Preview shows the 510 ml body.', ['510 ml','380 ml'].map(size=>variant('p04',size,'Olive Slate Cream Pink Black',58,12,27))],
  ['Carry tumbler','Tumblers','Folding handle.',[variant('02b','900 ml','Pink Charcoal Sage Orange Teal Lilac',47,13,13),variant('02a','600 ml','Sky Raspberry White',47,14,10)]],
@@ -66,18 +66,17 @@ const packs={
 };
 const ref=v=>v.id==='p04'?(v.size==='380 ml'?'P05':'P04'):'LZ-'+v.id.toUpperCase();
 const styleHash=v=>v.id==='01'?'#lz-01-reference':'#'+ref(v).toLowerCase()+'-'+v.size.replace(/\D/g,'');
-const bodyNote=v=>v.id==='01'?'Style illustration only. Capacity, dimensions, materials and packing are confirmed individually.':ref(v)==='P05'?'The 380 ml option is illustrated with the 510 ml cup.':'';
+const bodyNote=v=>ref(v)==='P05'?'510 ml cup shown for comparison.':'';
 function buyerSummary(v){
- if(v.id==='01')return [['Reference','LZ-01'],['Capacity','To be confirmed'],['Specifications','Sourcing reference; confirm by sample']].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
- const rows=[['Reference',ref(v)],['Capacity',v.size],['Stainless steel','201 / 304 / 316 on request'],['MOQ','100 pcs']];
+ if(v.id==='01')return '<div><dt>Capacity</dt><dd>500 ml</dd></div><div><dt>Material</dt><dd>304 stainless steel liner / 201 outer shell</dd></div><div><dt>Design</dt><dd>Compact tapered profile</dd></div><div><dt>Packaging</dt><dd>Individual colour box</dd></div>';
+ const rows=[['Capacity',v.size],['Stainless steel','201 / 304 / 316 on request'],['MOQ','100 pcs']];
  return rows.concat([['Branding','Laser engraving, screen or full-colour print']])
    .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
 }
 function packing(v){
- if(v.id==='01')return '<p>This digital appearance reference is not a confirmed specification. Tell us your intended capacity, material, quantity, logo and destination. We confirm the actual sample, minimum order, dimensions, unit weight, packing, and availability individually before quoting.</p>';
+ if(v.id==='01')return '<dl><div><dt>Capacity</dt><dd>500 ml</dd></div><div><dt>Material</dt><dd>304 liner / 201 shell</dd></div><div><dt>Product size</dt><dd>15.1 × 8.9 cm</dd></div><div><dt>Unit weight</dt><dd>Approx. 199.87 g</dd></div><div><dt>Individual box</dt><dd>9.4 × 9.4 × 15.4 cm</dd></div><div><dt>Units per carton</dt><dd>50</dd></div><div><dt>Outer carton</dt><dd>49 × 49 × 33 cm</dd></div><div><dt>Gross per carton</dt><dd>12.515 kg</dd></div></dl>';
  const id=ref(v),pack=packs[v.id]||packs[id],rows=[];
  const row=(key,value)=>{if(value)rows.push('<div><dt>'+key+'</dt><dd>'+value+'</dd></div>')};
- row('Logozee reference',id);
  row('Capacity',v.size);
  row('Minimum order','100 pcs with or without a custom logo. Mix any in-stock colours.');
  if(v.id==='05')row('Preview','Both capacities share the same colour preview.');
@@ -113,13 +112,15 @@ const cards=products.map(([name,category,info,variants],i)=>{
  function display(){
    const v=variants[pick];
    previewNote.hidden=!bodyNote(v);
-   previewNote.textContent=previewNote.hidden?'':v.id==='01'?'Capacity to confirm':'510 ml shown';
+   previewNote.textContent=previewNote.hidden?'':'510 ml shown';
    find('.enquire').textContent=v.id==='01'?'Enquire about this style ↗':'Get a quote';
    if(variants.length===1)find('.variants span').textContent=colour==='all'?v.colours.length+' colours shown':title(colour);
    find('.buyer').innerHTML=buyerSummary(v);
-   find('.packing').innerHTML=packing(v);
+    find('.buyer').hidden=!find('.buyer').innerHTML;
+    find('.packing').innerHTML=packing(v);
+    find('details').hidden=!find('.packing').innerHTML;
    find('img').src=find('.photo').href=path(v,colour);
-   find('img').alt=name+', '+v.size+', '+title(colour);
+   find('img').alt=[name,v.size,title(colour)].filter(Boolean).join(', ');
    find('.choices').replaceChildren();
    ['all',...v.colours].forEach(c=>{
      const b=document.createElement('button');
@@ -172,7 +173,17 @@ const cards=products.map(([name,category,info,variants],i)=>{
  find('.enquire').onclick=()=>{detail.open=false;openQuote(i,pick,colour)};
  display();$('grid').append(card);return card;
 });
-const unifiedRefs=[{"ref":"EX-13","slug":"ex-13","name":"Two-tone lid bottle","group":"Bottles","capacities":[500],"labels":["EX-13 - Two-tone lid bottle (500 ml catalogue reference)"],"group_preview":"img/sourcing/ex-13-illustration.jpg","colours":[],"source_photo":"img/sourcing/ex-13-source.png","caption":"Digital illustration based on original product photograph. Compare the original photo for colour and finish; final specifications confirmed by sample."},{"ref":"EX-14","slug":"ex-14","name":"Side-handle tumbler","group":"Tumblers","capacities":[1200],"labels":["EX-14 - Side-handle tumbler (1200 ml catalogue reference)"],"group_preview":"img/sourcing/ex-14-illustration.jpg","colours":[],"source_photo":"img/sourcing/ex-14-source.png","caption":"Digital illustration based on original product photograph. Compare the original photo for colour and finish; final specifications confirmed by sample."},{"ref":"PL-07","slug":"pl-07","name":"Everyday carry bottle","group":"Plastic bottles","capacities":[780],"labels":["PL-07 - Everyday carry bottle (780 ml catalogue reference)"],"group_preview":"img/sourcing/pl-07-illustration.jpg","colours":[],"source_photo":"img/sourcing/pl-07-source.png","caption":"Digital illustration based on original product photograph. Compare the original photo for colour and finish; final specifications confirmed by sample."},{"ref":"PL-28","slug":"pl-28","name":"Time-marker bottle","group":"Plastic bottles","capacities":[550,750],"labels":["PL-28 - Time-marker bottle (requested 550 ml catalogue option)","PL-28 - Time-marker bottle (requested 750 ml catalogue option)"],"group_preview":"img/sourcing/pl-28-illustration.jpg","colours":[],"source_photo":"img/sourcing/pl-28-source.png","caption":"Digital illustration based on original product photograph. Compare the original photo for colour and finish; final specifications confirmed by sample."},{"ref":"SH-01","slug":"sh-01","name":"Handled shaker bottle","group":"Shakers","capacities":[600],"labels":["SH-01 - Handled shaker (600 ml catalogue reference)"],"group_preview":"img/sourcing/sh-01-illustration.jpg","colours":[],"source_photo":"img/sourcing/sh-01-source.png","caption":"Digital illustration based on original product photograph. Final specifications and colour confirmed by sample."},{"ref":"SH-02","slug":"sh-02","name":"Flip-top shaker bottle","group":"Shakers","capacities":[],"labels":["SH-02 - Flip-top shaker (capacity to confirm)"],"group_preview":"img/sourcing/sh-02-illustration.jpg","colours":[],"source_photo":"img/sourcing/sh-02-source.png","caption":"Style illustration based on source photograph. Colours and details shown are not availability or specification confirmation."}];
+const unifiedRefs=[{"ref":"EX-13","slug":"ex-13","name":"Two-tone lid bottle","group":"Bottles","capacities":[500],"labels":["EX-13 - Two-tone lid bottle (500 ml catalogue reference)"],"group_preview":"img/sourcing/ex-13-illustration.jpg","colours":[],"source_photo":"img/sourcing/ex-13-source.png","caption":"For exact colour and finish, request a sample."},{"ref":"EX-14","slug":"ex-14","name":"Side-handle tumbler","group":"Tumblers","capacities":[1200],"labels":["EX-14 - Side-handle tumbler (1200 ml catalogue reference)"],"group_preview":"img/sourcing/ex-14-illustration.jpg","colours":[],"source_photo":"img/sourcing/ex-14-source.png","caption":"For exact colour and finish, request a sample."},{"ref":"PL-07","slug":"pl-07","name":"Everyday carry bottle","group":"Plastic bottles","capacities":[780],"labels":["PL-07 - Everyday carry bottle (780 ml catalogue reference)"],"group_preview":"img/sourcing/pl-07-illustration.jpg","colours":[],"source_photo":"img/sourcing/pl-07-source.png","caption":"For exact colour and finish, request a sample."},{"ref":"PL-28","slug":"pl-28","name":"Time-marker bottle","group":"Plastic bottles","capacities":[550,750],"labels":["PL-28 - Time-marker bottle (requested 550 ml catalogue option)","PL-28 - Time-marker bottle (requested 750 ml catalogue option)"],"group_preview":"img/sourcing/pl-28-illustration.jpg","colours":[],"source_photo":"img/sourcing/pl-28-source.png","caption":"For exact colour and finish, request a sample."},{"ref":"SH-01","slug":"sh-01","name":"Handled shaker bottle","group":"Shakers","capacities":[600],"labels":["SH-01 - Handled shaker (600 ml catalogue reference)"],"group_preview":"img/sourcing/sh-01-illustration.jpg","colours":[],"source_photo":"img/sourcing/sh-01-source.png","caption":"For exact colour and finish, request a sample."},{"ref":"SH-02","slug":"sh-02","name":"Flip-top shaker bottle","group":"Shakers","capacities":[],"labels":["SH-02 - Flip-top shaker (capacity to confirm)"],"group_preview":"img/sourcing/sh-02-illustration.jpg","colours":[],"source_photo":"img/sourcing/sh-02-source.png","caption":"For exact colour and finish, request a sample."}];
+// Original supplier catalogue specifications, not inferred from photos. No internal prices or IDs rendered.
+const catalogueSpec={
+ 'EX-13':{material:'304 stainless steel liner / 201 outer shell',design:'Two-tone lid',packing:'Individual colour box',units:50,carton:'85 × 43.5 × 26 cm',gross:'18.03 kg',size:'23.4 × 8 cm',weight:'310 g'},
+ 'EX-14':{design:'Side handle and straw',packing:'Individual white box',units:25,carton:'77 × 57 × 30 cm',gross:'17 kg'},
+ 'PL-07':{material:'Polycarbonate (PC)',design:'Frosted finish',packing:'Individual OPP bag',units:60,carton:'45.5 × 38 × 48 cm',size:'7.3 × 23.7 cm',weight:'125 g'},
+ 'PL-28':{material:'Polycarbonate (PC)',design:'Time markers',packing:'Individual OPP bag',units:100,byCapacity:{550:{carton:'67 × 37 × 47 cm',weight:'80 g'},750:{carton:'77 × 39 × 47 cm',weight:'100 g'}}},
+ 'SH-01':{design:'Carry handle',packing:'Individual colour box',units:30,carton:'70 × 59.5 × 29.5 cm',gross:'20 kg'},
+ 'SH-02':{design:'Flip-top lid'}
+};
+const infoRows=rows=>rows.filter(([,value])=>value!==undefined&&value!==null&&value!=='').map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
 const template=$('unified-ref-template').content.cloneNode(true);
 $('grid').append(template);
 for(const data of unifiedRefs){
@@ -182,14 +193,19 @@ for(const data of unifiedRefs){
   const source=data.group_preview;
   const master=!!picked?.master_preview;
   const image=get('.photo img');image.src=get('.photo').href=source;
-  image.alt='Reference illustration: '+data.name+'; appearance confirmed by actual sample';
+  image.alt=data.name;
   get('.variants').replaceChildren();
   if(data.capacities.length>1)data.capacities.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c+' ml';b.setAttribute('aria-pressed',String(vi===i));b.onclick=()=>{vi=i;draw()};get('.variants').append(b)});
-  else {let span=document.createElement('span');span.textContent=data.capacities.length?data.capacities[0]+' ml catalogue ref.':'Capacity to confirm';get('.variants').append(span)}
-  let note=document.createElement('small');note.textContent='Appearance reference';get('.variants').append(note);
+  else if(data.capacities.length){let span=document.createElement('span');span.textContent=data.capacities[0]+' ml';get('.variants').append(span)}
   get('.choices').hidden=true;
-  get('.buyer').innerHTML='<div><dt>Reference</dt><dd>'+data.ref+'</dd></div><div><dt>Capacity</dt><dd>'+(data.capacities.length?data.capacities[vi]+' ml catalogue reference':'To be confirmed')+'</dd></div><div><dt>Specifications</dt><dd>Confirm actual sample, materials and availability</dd></div>';
-  get('.packing').innerHTML='<p>'+data.caption+'</p><p>Actual minimum order, materials, branding, dimensions and packing are confirmed individually.</p><p><a href="'+data.source_photo+'" target="_blank" rel="noopener">Original photo reference ↗</a></p>';
+  const capacity=data.capacities[vi],spec=catalogueSpec[data.ref],v={...spec,...(spec.byCapacity?.[capacity]||{})};
+  // Show useful verified specifications consistently using original card hierarchy.
+  get('.buyer').innerHTML=infoRows([['Capacity',capacity?capacity+' ml':null],['Material',v.material],['Design',v.design],['Packaging',v.packing]]);
+  get('.buyer').hidden=!get('.buyer').innerHTML;
+  const details=infoRows([['Capacity',capacity?capacity+' ml':null],['Material',v.material],['Product size',v.size],['Unit weight',v.weight],['Packaging',v.packing],['Individual box',v.box],['Units per carton',v.units],['Outer carton',v.carton],['Gross per carton',v.gross]]);
+  get('.packing').innerHTML=details?'<dl>'+details+'</dl>':'';
+  get('details').hidden=!details;
+  get('.enquire').textContent='Get a quote';
   get('.enquire').dataset.reference=data.labels[vi];
  }
  get('details').name='collection-specs';draw();
@@ -279,8 +295,8 @@ function changeColour(){
  const shown=colour==='all'?v.colours[0]:colour;
  photo.src=path(v,shown);
  const label=colour==='all'?title(shown)+' preview':title(colour);
- $('selectedStyle').textContent=products[$('model').value][0]+' · '+v.size+' · '+label;
- $('caption').textContent=$('selectedStyle').textContent+(v.id==='01'?' · Style illustration only':bodyNote(v)?' · 510 ml shown':'');
+ $('selectedStyle').textContent=[products[$('model').value][0],v.size,label].filter(Boolean).join(' · ');
+  $('caption').textContent=$('selectedStyle').textContent+(bodyNote(v)?' · 510 ml shown':'');
  $('previewNote').textContent=bodyNote(v);
  $('previewNote').hidden=!bodyNote(v);
  updateCard[+$('model').value]?.(+$('variant').value,colour);
@@ -349,12 +365,12 @@ function followLegacySearch(){
 }
 followLegacySearch();
 
-const quickItems=products.flatMap(([name,,,variants],i)=>variants.map((variant,j)=>({i,j,variant,name:name+' · '+variant.size})));
+const quickItems=products.flatMap(([name,,,variants],i)=>variants.map((variant,j)=>({i,j,variant,name:[name,variant.size].filter(Boolean).join(' · ')})));
 setOptions($('which'),['Help me choose',...quickItems.map(x=>x.name)]);
 let selection='',selectionMode=false,referenceMode=false;
 function describe(item,c='all'){
  selection=item?item.name+' · '+(c==='all'?'Colour undecided':title(c))+' · '+ref(item.variant):'Drinkware recommendations';
- $('item').textContent=selection;
+ $('item').textContent=item?item.name+' · '+(c==='all'?'Colour undecided':title(c)):'Drinkware recommendations';
  $('units').min=100;
  $('units').placeholder='100';
  $('limit').textContent='100 pcs per style, with or without a logo. For mixed stock colours, list quantities by colour below.';
@@ -364,7 +380,7 @@ function openQuote(i,j,c,studio=false){
  const chosen=quickItems.find(x=>x.i===i&&x.j===j);
  if(chosen?.variant.id==='01'){
   openSelection(lz01ReferenceLabel);
-  if(c&&c!=='all')$('selectionPreference').value=lz01ReferenceLabel+'; colour preference: '+title(c);
+  if(c&&c!=='all')$('selectionPreference').value=displayStyle(lz01ReferenceLabel)+'; colour preference: '+title(c);
   if(studio)artwork='Requested finish: '+$('method').selectedOptions[0].textContent+($('method').value==='screen'?' '+$('ink').value:'')+' · '+$('rot').selectedOptions[0].textContent;
   return;
  }
@@ -384,21 +400,24 @@ function openQuote(i,j,c,studio=false){
  $('request').showModal();
 }
 $('quick').onclick=()=>openQuote();
-const lz01ReferenceLabel='LZ-01 - Tapered coffee cup (capacity to confirm)';
+const lz01ReferenceLabel='LZ-01 - Tapered coffee cup (500 ml catalogue reference)';
+let selectedReference='';
+const displayStyle=label=>label.replace(/^[A-Z]+-[\dA-Z]+ - /,'').replace(/ \(capacity to confirm\)/,'').replace(/ \((?:requested )?(\d+ ml) catalogue (?:option|reference)\)/,' · $1');
 const approvedReferenceLabels=new Set([lz01ReferenceLabel,...unifiedRefs.flatMap(r=>r.labels)]);
 function openSelection(reference){
  const wasReference=referenceMode;
  referenceMode=typeof reference==='string'&&approvedReferenceLabels.has(reference);
+  selectedReference=referenceMode?reference:'';
  selectionMode=true;
  artwork='';
  selection='Extended drinkware catalogue';
- $('request-title').textContent='Request extended catalogue';
- $('item').textContent='Tell us what you are sourcing. We will use your brief to identify relevant styles.';
+ $('request-title').textContent=referenceMode?'Enquire about this style':'Request extended catalogue';
+  $('item').textContent=referenceMode?displayStyle(reference):'Tell us what you are sourcing. We will use your brief to identify relevant styles.';
  $('choose').hidden=true;
  $('selectionBrief').hidden=false;
  $('quoteExtras').hidden=true;
  $('draftHint').textContent='Review your draft before sending.';
- if(referenceMode)$('selectionPreference').value=reference;
+ if(referenceMode)$('selectionPreference').value=displayStyle(reference);
  else if(wasReference)$('selectionPreference').value='';
  $('units').min=referenceMode?1:100;
  $('units').placeholder=referenceMode?'e.g. 300':'100';
@@ -418,8 +437,9 @@ const channelTag=(()=>{
 })();
 function draft(e){
  if(!$('units').reportValidity()){e.preventDefault();return}
- const message=[selectionMode?'Hello Logozee, please send your extended drinkware catalogue.':'Hello Logozee, please send a quote for:',selectionMode?'':selection,artwork,
- selectionMode&&$('selectionPreference').value.trim()&&'Preferred style/reference: '+$('selectionPreference').value.trim(),
+ const message=[referenceMode?'Hello Logozee, I am interested in this style:':selectionMode?'Hello Logozee, please send your extended drinkware catalogue.':'Hello Logozee, please send a quote for:',selectionMode?'':selection,artwork,
+ selectionMode&&$('selectionPreference').value.trim()&&'Preferred style: '+$('selectionPreference').value.trim(),
+  referenceMode&&selectedReference&&'Style ID: '+selectedReference.split(' - ')[0],
  selectionMode&&$('selectionContext').value&&'Buying context: '+$('selectionContext').value,
  !selectionMode&&$('liner').value&&'Inner liner: '+$('liner').value,!selectionMode&&$('shell').value&&'Outer shell: '+$('shell').value,
  $('units').value?'Quantity: '+$('units').value:(referenceMode?'Quantity: undecided':'Quantity: undecided (minimum 100 pcs)'),
@@ -432,7 +452,7 @@ function draft(e){
    const fallback=()=>{$('copied').textContent=message};
    if(!navigator.clipboard)return fallback();
    navigator.clipboard.writeText(message).then(()=>{$('copied').textContent='Enquiry copied.'},fallback);
- }else a.href=(a.id==='chat'?'https://wa.me/8618820182440?text=':'mailto:bao@logozee.com?subject='+encodeURIComponent(selectionMode?'Extended drinkware catalogue request':'Quote request · '+selection)+'&body=')+encodeURIComponent(message);
+ }else a.href=(a.id==='chat'?'https://wa.me/8618820182440?text=':'mailto:bao@logozee.com?subject='+encodeURIComponent(referenceMode?'Product enquiry · '+displayStyle(selectedReference):selectionMode?'Extended drinkware catalogue request':'Quote request · '+selection)+'&body=')+encodeURIComponent(message);
 }
 $('copy').onclick=$('chat').onclick=$('email').onclick=draft;
 const contactToggle=$('contactToggle');
@@ -463,3 +483,4 @@ window.addEventListener('scroll',avoidControls,{passive:true});
 window.addEventListener('resize',avoidControls);
 $('request').addEventListener('close',avoidControls);
 avoidControls();
+
