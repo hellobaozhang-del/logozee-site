@@ -364,6 +364,12 @@ function openSelection(){
 for(const id of ['requestSelection','requestMissingSelection','requestSelectionBottom'])$(id).onclick=openSelection;
 $('which').onchange=()=>describe(quickItems[$('which').selectedIndex-1]);
 $('dismiss').onclick=()=>$('request').close();
+const channelTag=(()=>{
+  const source=new URLSearchParams(location.search).get('utm_source');
+  if(['outreach','partner','social','google'].includes(source))return source;
+  try{return /^(?:www\.)?google\.(?:com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/i.test(document.referrer?new URL(document.referrer).hostname:'')?'google-referral':'unattributed'}
+  catch{return 'unattributed'}
+})();
 function draft(e){
  if(!$('units').reportValidity()){e.preventDefault();return}
  const message=[selectionMode?'Hello Logozee, please send your extended drinkware catalogue.':'Hello Logozee, please send a quote for:',selectionMode?'':selection,artwork,
@@ -373,7 +379,8 @@ function draft(e){
  $('units').value?'Quantity: '+$('units').value:'Quantity: undecided (minimum 100 pcs)',
  $('where').value.trim()&&'Destination: '+$('where').value.trim(),
  !selectionMode&&$('purpose').value&&'Purpose: '+$('purpose').value,$('notes').value.trim(),
- selectionMode?'Please recommend relevant options and confirm availability.':'Please include packing details and lead time.'].filter(Boolean).join('\n');
+ selectionMode?'Please recommend relevant options and confirm availability.':'Please include packing details and lead time.',
+  'Ref: HOME / '+channelTag].filter(Boolean).join('\n');
  const a=e.currentTarget;
  if(a.id==='copy'){
    const fallback=()=>{$('copied').textContent=message};

@@ -151,6 +151,12 @@ function choose(){
 }
 for(const a of document.querySelectorAll('[data-id]'))a.onclick=()=>{scene.value=a.dataset.id;choose()};
 scene.onchange=choose;items.onchange=syncLogo;form.oninput=clearReview;
+const channelTag=(()=>{
+  const source=new URLSearchParams(location.search).get('utm_source');
+  if(['outreach','partner','social','google'].includes(source))return source;
+  try{return /^(?:www\.)?google\.(?:com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/i.test(document.referrer?new URL(document.referrer).hostname:'')?'google-referral':'unattributed'}
+  catch{return 'unattributed'}
+})();
 form.onsubmit=e=>{
  e.preventDefault();
  const ref='SCENE / '+scene.value+' / '+by('size').value.split(' ')[0];
@@ -160,7 +166,7 @@ form.onsubmit=e=>{
  'Quantity: '+by('qty').value+(items.value==='Cups only'?' cups':' sets'),
  'Destination: '+dest.value.trim().replace(/\s+/g,' '),'Target arrival: '+by('date').value,
  'Packaging: '+by('pack').value,'Branding: '+(logo.value==='both'?'Logo on cup and accessory':logo.selectedOptions[0].text),
- 'Ref: '+ref].join('\n');
+ 'Ref: '+ref+' / '+channelTag].join('\n');
  by('message').textContent=body;
  by('mail').href='mailto:bao@logozee.com?subject='+encodeURIComponent('Gift enquiry / '+ref)+'&body='+encodeURIComponent(body);
  by('wa').href='https://wa.me/8618820182440?text='+encodeURIComponent(body);
