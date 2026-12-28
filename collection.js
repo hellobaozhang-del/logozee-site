@@ -39,7 +39,7 @@ function tinted() {
   return c;
 }
 const $=id=>document.getElementById(id);
-const steel='Example only: 304 stainless steel liner and 201 outer shell. Both grades can be customised.';
+const steel='Example only: 304 stainless steel liner and 201 outer shell. Confirm the available material combination for your chosen style with your quote.';
 const variant=(id,size,colours,y,w,h,x=50)=>({id,size,colours:colours.split(' '),x,y,w,h});
 const products=[
  ['Tapered coffee cup','Cups','Tapered shape with a compact profile.',[variant('01','500 ml','Teal Black Champagne White Burgundy',64,15,17)]],
@@ -69,7 +69,7 @@ const styleHash=v=>v.id==='01'?'#lz-01-reference':'#'+ref(v).toLowerCase()+'-'+v
 const bodyNote=v=>ref(v)==='P05'?'510 ml cup shown for comparison.':'';
 function buyerSummary(v){
  if(v.id==='01')return '<div><dt>Capacity</dt><dd>500 ml</dd></div><div><dt>Material</dt><dd>304 stainless steel liner / 201 outer shell</dd></div><div><dt>Design</dt><dd>Compact tapered profile</dd></div><div><dt>Packaging</dt><dd>Individual colour box</dd></div>';
- const rows=[['Capacity',v.size],['Stainless steel','201 / 304 / 316 on request'],['MOQ','100 pcs']];
+ const rows=[['Capacity',v.size],['Stainless steel','Ask about 201 / 304 options'],['MOQ','100 pcs']];
  return rows.concat([['Branding','Laser engraving, screen or full-colour print']])
    .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
 }
